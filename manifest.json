@@ -1,1 +1,17 @@
-{}
+{
+  "name": "KHMER AI VIDEO TRANSLATOR",
+  "short_name": "Khmer AI Sub",
+  "description": "បកប្រែសំឡេង និង Subtitle វីដេអូមកជាភាសាខ្មែរ ដោយឥតគិតថ្លៃ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b1a",
+  "theme_color": "#1e1b4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='44' font-family='sans-serif' fill='white'%3EAI%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
