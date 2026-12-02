@@ -2,19 +2,79 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e1b4b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#140c29" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>KHMER AI VIDEO TRANSLATOR</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./style.css" />
+  <style>
+    .voice-panel {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .voice-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .voice-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .voice-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: #4f46e5;
+    }
+    .voice-btn.female {
+      background: #db2777;
+    }
+    .voice-btn.duet {
+      background: #059669;
+    }
+    .voice-btn.stop {
+      background: #dc2626;
+    }
+    .voice-status {
+      margin-top: 10px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .sub-line-item {
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-line-item input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      color: #fff;
+      padding: 6px 8px;
+    }
+  </style>
 </head>
 <body>
   <div class="app-container">
     <header class="app-header">
       <div class="brand-row">
-        <div class="logo-badge">AI</div>
+        <div class="brand-icon">AI</div>
         <div>
           <h1 class="brand-title">KHMER AI VIDEO TRANSLATOR</h1>
           <p class="brand-subtitle">បកប្រែសំឡេង និង Subtitle វីដេអូមកជាភាសាខ្មែរ • ឥតគិតថ្លៃ</p>
@@ -23,103 +83,183 @@
     </header>
 
     <section class="card">
-      <h2 class="card-title">១. ជ្រើសរើសវីដេអូពី iPhone</h2>
-      <input type="file" id="videoInput" accept="video/*" style="display:none;" />
-      <button type="button" id="btnPickVideo" class="btn btn-primary">ជ្រើសរើសវីដេអូ (Photo Library / Files)</button>
-      <div id="videoMeta" class="file-meta">មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។</div>
+      <h2>១. ជ្រើសរើសវីដេអូពី iPhone</h2>
+      <label class="file-btn">
+        ជ្រើសរើសវីដេអូ (Photo Library / Files)
+        <input type="file" id="videoInput" accept="video/*" hidden />
+      </label>
+      <div id="videoInfo" class="info-box">មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។</div>
     </section>
 
     <section class="card">
-      <h2 class="card-title">២. ការកំណត់ភាសា និង AI Backend</h2>
-      <div class="grid-2">
-        <div>
-          <label for="sourceLang">ភាសាដើមរបស់វីដេអូ</label>
-          <select id="sourceLang">
-            <option value="auto" selected>ស្វែងរកស្វ័យប្រវត្តិ (Auto Detect)</option>
-            <option value="zh">ចិន (Chinese)</option>
-            <option value="en">អង់គ្លេស (English)</option>
-            <option value="ko">កូរ៉េ (Korean)</option>
-            <option value="ja">ជប៉ុន (Japanese)</option>
-            <option value="th">ថៃ (Thai)</option>
-            <option value="vi">វៀតណាម (Vietnamese)</option>
-          </select>
-        </div>
-        <div>
-          <label for="targetLang">ភាសាបកប្រែ</label>
-          <select id="targetLang">
-            <option value="km" selected>ខ្មែរ (Khmer)</option>
-          </select>
-        </div>
+      <h2>២. ការកំណត់ភាសា និង AI Backend</h2>
+      <label for="sourceLang">ភាសាដើមរបស់វីដេអូ</label>
+      <select id="sourceLang">
+        <option value="zh" selected>ចិន (Chinese)</option>
+        <option value="en">អង់គ្លេស (English)</option>
+        <option value="ja">ជប៉ុន (Japanese)</option>
+        <option value="ko">កូរ៉េ (Korean)</option>
+        <option value="th">ថៃ (Thai)</option>
+      </select>
+
+      <label for="targetLang">ភាសាបកប្រែ</label>
+      <select id="targetLang">
+        <option value="km" selected>ខ្មែរ (Khmer)</option>
+      </select>
+
+      <label for="backendUrl">Hugging Face Space URL (Free CPU Backend)</label>
+      <input type="text" id="backendUrl" placeholder="ឧទាហរណ៍៖ https://khmersongai1110-khmer-sub-ai.hf.space" />
+
+      <div class="notice-box">
+        ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួល និង Export SRT/TXT បានភ្លាមៗ។
       </div>
 
-      <div style="margin-top: 12px;">
-        <label for="hfSpaceUrl">Hugging Face Space URL (Free CPU Backend)</label>
-        <input type="text" id="hfSpaceUrl" placeholder="ឧទាហរណ៍៖ https://khmersongai1110-khmer-sub-ai.hf.space" />
-        <div class="hint-box">
-          ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួល និង Export SRT/TXT បានភ្លាមៗ។
-        </div>
-      </div>
-
-      <div style="margin-top: 14px;">
-        <button type="button" id="btnStartTranslate" class="btn btn-success" disabled>ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ</button>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-track">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
-        <div id="progressStatus" class="progress-status">រង់ចាំជ្រើសរើសវីដេអូ...</div>
-      </div>
+      <button type="button" id="startTranslateBtn" class="primary-btn">ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ</button>
+      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="statusText" class="status-text">រួចរាល់សម្រាប់ជ្រើសរើសវីដេអូ។</div>
     </section>
 
-    <section class="card">
-      <h2 class="card-title">៣. លទ្ធផល Subtitle & មើលវីដេអូ</h2>
-      <div class="video-stage">
-        <video id="videoPlayer" controls playsinline></video>
-        <div id="subtitleOverlay" class="subtitle-overlay pos-bottom"></div>
-      </div>
+    <section class="card" id="resultSection">
+      <h2>៣. លទ្ធផល Subtitle & មើលវីដេអូ</h2>
+      <video id="videoPlayer" controls playsinline></video>
 
-      <div class="grid-3" style="margin-top: 12px;">
+      <div class="style-controls">
         <div>
           <label for="subPos">ទីតាំង</label>
           <select id="subPos">
-            <option value="pos-bottom" selected>ក្រោម</option>
-            <option value="pos-middle">កណ្តាល</option>
-            <option value="pos-top">លើ</option>
+            <option value="bottom" selected>ក្រោម</option>
+            <option value="top">លើ</option>
           </select>
         </div>
         <div>
           <label for="subSize">ទំហំអក្សរ (px)</label>
-          <select id="subSize">
-            <option value="16">16px</option>
-            <option value="19" selected>19px</option>
-            <option value="22">22px</option>
-            <option value="26">26px</option>
-          </select>
+          <input type="number" id="subSize" value="19" min="12" max="40" />
         </div>
         <div>
           <label for="subColor">ពណ៌អក្សរ</label>
-          <input type="color" id="subColor" value="#fde047" />
+          <input type="color" id="subColor" value="#facc15" />
         </div>
       </div>
 
-      <div id="cuesList" style="margin-top: 14px;"></div>
-
-      <div class="grid-2" style="margin-top: 10px;">
-        <button type="button" id="btnExportSrt" class="btn btn-primary btn-sm">ទាញយក .SRT</button>
-        <button type="button" id="btnExportTxt" class="btn btn-secondary btn-sm">ទាញយក .TXT</button>
+      <div class="voice-panel">
+        <div class="voice-title">សាកល្បងសំឡេងតួអង្គ (Browser TTS)</div>
+        <div class="voice-buttons">
+          <button type="button" id="pisethBtn" class="voice-btn">Piseth (ប្រុស)</button>
+          <button type="button" id="sreymomBtn" class="voice-btn female">Sreymom (ស្រី)</button>
+          <button type="button" id="duetBtn" class="voice-btn duet">Piseth & Sreymom (ឆ្លាស់វេន)</button>
+          <button type="button" id="stopVoiceBtn" class="voice-btn stop">បញ្ឈប់សំឡេង</button>
+        </div>
+        <div id="voiceStatus" class="voice-status">សំឡេង៖ កំពុងរង់ចាំចុចសាកល្បង។</div>
       </div>
-    </section>
 
-    <section class="card">
-      <h2 class="card-title">
-        <span>៤. ប្រវត្តិវីដេអូ (Offline History)</span>
-        <button type="button" id="btnClearHistory" class="btn btn-secondary btn-sm" style="width:auto;">លុបប្រវត្តិ</button>
-      </h2>
-      <div id="historyList">មិនទាន់មានប្រវត្តិនៅឡើយទេ។</div>
+      <div id="subtitleList" class="subtitle-list" style="margin-top: 14px;"></div>
     </section>
   </div>
 
   <script src="./app.js"></script>
+  <script>
+    (function () {
+      const sampleLines = [
+        "សួស្តី! ថ្ងៃនេះយើងចាប់ផ្តើមដំណើរថ្មីជាមួយគ្នា។",
+        "កុំបារម្ភអី ខ្ញុំនឹងជួយអ្នករហូតដល់សម្រេចជោគជ័យ។",
+        "អរគុណច្រើនណា មានអ្នកនៅក្បែរទើបខ្ញុំមានកម្លាំងចិត្ត។",
+        "តោះ យើងចាប់ផ្តើមឥឡូវនេះទាំងអស់គ្នា!"
+      ];
+
+      const listEl = document.getElementById("subtitleList");
+      const statusEl = document.getElementById("voiceStatus");
+      let stopRequested = false;
+
+      function ensureLines() {
+        if (listEl && listEl.children.length === 0) {
+          sampleLines.forEach((line, idx) => {
+            const row = document.createElement("div");
+            row.className = "sub-line-item";
+            row.innerHTML = `<span>#${idx + 1}</span><input type="text" value="${line}" />`;
+            listEl.appendChild(row);
+          });
+        }
+      }
+
+      function getLines() {
+        ensureLines();
+        const inputs = listEl ? Array.from(listEl.querySelectorAll("input")) : [];
+        const texts = inputs.map((i) => i.value.trim()).filter(Boolean);
+        return texts.length ? texts : sampleLines;
+      }
+
+      function pickVoice(preferFemale) {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const kmVoices = voices.filter((v) => /km|khmer/i.test(v.lang) || /khmer/i.test(v.name));
+        const pool = kmVoices.length ? kmVoices : voices;
+        if (!pool.length) return null;
+        if (preferFemale) {
+          return pool.find((v) => /female|woman|zira|samantha|aria|google/i.test(v.name)) || pool[0];
+        }
+        return pool.find((v) => /male|man|david|mark|daniel/i.test(v.name)) || pool[0];
+      }
+
+      function speakLine(text, mode) {
+        return new Promise((resolve) => {
+          if (stopRequested || !("speechSynthesis" in window)) {
+            resolve();
+            return;
+          }
+          const utter = new SpeechSynthesisUtterance(text);
+          const isFemale = mode === "sreymom";
+          const chosen = pickVoice(isFemale);
+          if (chosen) utter.voice = chosen;
+          utter.lang = chosen && chosen.lang ? chosen.lang : "km-KH";
+          utter.pitch = isFemale ? 1.25 : 0.85;
+          utter.rate = 0.98;
+          utter.onend = () => resolve();
+          utter.onerror = () => resolve();
+          window.speechSynthesis.speak(utter);
+        });
+      }
+
+      async function playSequence(mode) {
+        stopRequested = false;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        const lines = getLines();
+        for (let i = 0; i < lines.length; i++) {
+          if (stopRequested) break;
+          const activeMode = mode === "duet" ? (i % 2 === 0 ? "piseth" : "sreymom") : mode;
+          const label = activeMode === "sreymom" ? "Sreymom (ស្រី)" : "Piseth (ប្រុស)";
+          if (statusEl) {
+            statusEl.textContent = `កំពុងអានបន្ទាត់ទី ${i + 1}/${lines.length} ដោយ ${label}...`;
+          }
+          await speakLine(lines[i], activeMode);
+        }
+        if (!stopRequested && statusEl) {
+          statusEl.textContent = "បានអានចប់ទាំងអស់ហើយ!";
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", ensureLines);
+      ensureLines();
+
+      const pisethBtn = document.getElementById("pisethBtn");
+      const sreymomBtn = document.getElementById("sreymomBtn");
+      const duetBtn = document.getElementById("duetBtn");
+      const stopBtn = document.getElementById("stopVoiceBtn");
+
+      if (pisethBtn) pisethBtn.addEventListener("click", () => playSequence("piseth"));
+      if (sreymomBtn) sreymomBtn.addEventListener("click", () => playSequence("sreymom"));
+      if (duetBtn) duetBtn.addEventListener("click", () => playSequence("duet"));
+      if (stopBtn) {
+        stopBtn.addEventListener("click", () => {
+          stopRequested = true;
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+          if (statusEl) statusEl.textContent = "បានបញ្ឈប់សំឡេង។";
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
