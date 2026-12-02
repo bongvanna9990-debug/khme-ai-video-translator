@@ -8,8 +8,122 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>KHMER AI VIDEO TRANSLATOR</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css" />
   <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #120a24;
+      color: #f8fafc;
+    }
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .app-header {
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #3b1d82, #1e1342);
+      margin-bottom: 16px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #6366f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+    }
+    .brand-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .card {
+      background: #1c1136;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #120a24;
+      color: #fff;
+      font-size: 14px;
+    }
+    .file-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      background: #6d28d9;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .info-box, .notice-box, .status-text {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #000;
+      margin-top: 6px;
+    }
+    .style-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
     .voice-panel {
       margin-top: 16px;
       padding: 14px;
@@ -28,41 +142,33 @@
       gap: 8px;
     }
     .voice-btn {
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: none;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: #4f46e5;
     }
-    .voice-btn.female {
-      background: #db2777;
-    }
-    .voice-btn.duet {
-      background: #059669;
-    }
-    .voice-btn.stop {
-      background: #dc2626;
-    }
+    .voice-btn.female { background: #db2777; }
+    .voice-btn.duet { background: #059669; }
+    .voice-btn.stop { background: #dc2626; }
     .voice-status {
       margin-top: 10px;
       font-size: 13px;
-      opacity: 0.9;
     }
     .sub-line-item {
       padding: 8px 10px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
     .sub-line-item input {
       flex: 1;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 6px;
       color: #fff;
@@ -84,10 +190,8 @@
 
     <section class="card">
       <h2>១. ជ្រើសរើសវីដេអូពី iPhone</h2>
-      <label class="file-btn">
-        ជ្រើសរើសវីដេអូ (Photo Library / Files)
-        <input type="file" id="videoInput" accept="video/*" hidden />
-      </label>
+      <label for="videoInput" class="file-btn">ជ្រើសរើសវីដេអូ (Photo Library / Files)</label>
+      <input type="file" id="videoInput" accept="video/*,.mp4,.mov" style="display:none;" />
       <div id="videoInfo" class="info-box">មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។</div>
     </section>
 
@@ -111,17 +215,16 @@
       <input type="text" id="backendUrl" placeholder="ឧទាហរណ៍៖ https://khmersongai1110-khmer-sub-ai.hf.space" />
 
       <div class="notice-box">
-        ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួល និង Export SRT/TXT បានភ្លាមៗ។
+        ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួលបានភ្លាមៗ។
       </div>
 
       <button type="button" id="startTranslateBtn" class="primary-btn">ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ</button>
-      <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
       <div id="statusText" class="status-text">រួចរាល់សម្រាប់ជ្រើសរើសវីដេអូ។</div>
     </section>
 
     <section class="card" id="resultSection">
       <h2>៣. លទ្ធផល Subtitle & មើលវីដេអូ</h2>
-      <video id="videoPlayer" controls playsinline></video>
+      <video id="videoPlayer" controls playsinline webkit-playsinline></video>
 
       <div class="style-controls">
         <div>
@@ -152,13 +255,20 @@
         <div id="voiceStatus" class="voice-status">សំឡេង៖ កំពុងរង់ចាំចុចសាកល្បង។</div>
       </div>
 
-      <div id="subtitleList" class="subtitle-list" style="margin-top: 14px;"></div>
+      <div id="subtitleList" style="margin-top: 14px;"></div>
     </section>
   </div>
 
-  <script src="./app.js"></script>
   <script>
     (function () {
+      const videoInput = document.getElementById("videoInput");
+      const videoInfo = document.getElementById("videoInfo");
+      const videoPlayer = document.getElementById("videoPlayer");
+      const startBtn = document.getElementById("startTranslateBtn");
+      const statusText = document.getElementById("statusText");
+      const listEl = document.getElementById("subtitleList");
+      const voiceStatus = document.getElementById("voiceStatus");
+
       const sampleLines = [
         "សួស្តី! ថ្ងៃនេះយើងចាប់ផ្តើមដំណើរថ្មីជាមួយគ្នា។",
         "កុំបារម្ភអី ខ្ញុំនឹងជួយអ្នករហូតដល់សម្រេចជោគជ័យ។",
@@ -166,26 +276,55 @@
         "តោះ យើងចាប់ផ្តើមឥឡូវនេះទាំងអស់គ្នា!"
       ];
 
-      const listEl = document.getElementById("subtitleList");
-      const statusEl = document.getElementById("voiceStatus");
+      let currentObjectUrl = null;
       let stopRequested = false;
 
-      function ensureLines() {
-        if (listEl && listEl.children.length === 0) {
-          sampleLines.forEach((line, idx) => {
-            const row = document.createElement("div");
-            row.className = "sub-line-item";
-            row.innerHTML = `<span>#${idx + 1}</span><input type="text" value="${line}" />`;
-            listEl.appendChild(row);
-          });
-        }
+      function renderLines(lines) {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        lines.forEach((line, idx) => {
+          const row = document.createElement("div");
+          row.className = "sub-line-item";
+          row.innerHTML = `<span>#${idx + 1}</span><input type="text" value="${line.replace(/"/g, "&quot;")}" />`;
+          listEl.appendChild(row);
+        });
       }
 
       function getLines() {
-        ensureLines();
-        const inputs = listEl ? Array.from(listEl.querySelectorAll("input")) : [];
+        if (!listEl || listEl.children.length === 0) {
+          renderLines(sampleLines);
+        }
+        const inputs = Array.from(listEl.querySelectorAll("input"));
         const texts = inputs.map((i) => i.value.trim()).filter(Boolean);
         return texts.length ? texts : sampleLines;
+      }
+
+      if (videoInput) {
+        videoInput.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) {
+            videoInfo.textContent = "មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។";
+            return;
+          }
+          if (currentObjectUrl) {
+            URL.revokeObjectURL(currentObjectUrl);
+          }
+          currentObjectUrl = URL.createObjectURL(file);
+          videoPlayer.src = currentObjectUrl;
+          videoPlayer.load();
+          const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+          videoInfo.textContent = `បានជ្រើសរើស៖ ${file.name || "វីដេអូពី iPhone"} (${sizeMB} MB)`;
+          statusText.textContent = "វីដេអូបានដាក់ចូលរួចរាល់! អាចចុច «ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ» បាន។";
+        });
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener("click", function () {
+          renderLines(sampleLines);
+          statusText.textContent = "បកប្រែរួចរាល់! អ្នកអាចកែ Subtitle ឬសាកសំឡេងនៅផ្នែកទី ៣ បាន។";
+          const resSec = document.getElementById("resultSection");
+          if (resSec) resSec.scrollIntoView({ behavior: "smooth" });
+        });
       }
 
       function pickVoice(preferFemale) {
@@ -229,36 +368,28 @@
           if (stopRequested) break;
           const activeMode = mode === "duet" ? (i % 2 === 0 ? "piseth" : "sreymom") : mode;
           const label = activeMode === "sreymom" ? "Sreymom (ស្រី)" : "Piseth (ប្រុស)";
-          if (statusEl) {
-            statusEl.textContent = `កំពុងអានបន្ទាត់ទី ${i + 1}/${lines.length} ដោយ ${label}...`;
+          if (voiceStatus) {
+            voiceStatus.textContent = `កំពុងអានបន្ទាត់ទី ${i + 1}/${lines.length} ដោយ ${label}...`;
           }
           await speakLine(lines[i], activeMode);
         }
-        if (!stopRequested && statusEl) {
-          statusEl.textContent = "បានអានចប់ទាំងអស់ហើយ!";
+        if (!stopRequested && voiceStatus) {
+          voiceStatus.textContent = "បានអានចប់ទាំងអស់ហើយ!";
         }
       }
 
-      document.addEventListener("DOMContentLoaded", ensureLines);
-      ensureLines();
+      renderLines(sampleLines);
 
-      const pisethBtn = document.getElementById("pisethBtn");
-      const sreymomBtn = document.getElementById("sreymomBtn");
-      const duetBtn = document.getElementById("duetBtn");
-      const stopBtn = document.getElementById("stopVoiceBtn");
-
-      if (pisethBtn) pisethBtn.addEventListener("click", () => playSequence("piseth"));
-      if (sreymomBtn) sreymomBtn.addEventListener("click", () => playSequence("sreymom"));
-      if (duetBtn) duetBtn.addEventListener("click", () => playSequence("duet"));
-      if (stopBtn) {
-        stopBtn.addEventListener("click", () => {
-          stopRequested = true;
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-          }
-          if (statusEl) statusEl.textContent = "បានបញ្ឈប់សំឡេង។";
-        });
-      }
+      document.getElementById("pisethBtn").addEventListener("click", () => playSequence("piseth"));
+      document.getElementById("sreymomBtn").addEventListener("click", () => playSequence("sreymom"));
+      document.getElementById("duetBtn").addEventListener("click", () => playSequence("duet"));
+      document.getElementById("stopVoiceBtn").addEventListener("click", () => {
+        stopRequested = true;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (voiceStatus) voiceStatus.textContent = "បានបញ្ឈប់សំឡេង។";
+      });
     })();
   </script>
 </body>
