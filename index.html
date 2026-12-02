@@ -79,9 +79,8 @@
       color: #fff;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
-    .info-box, .notice-box, .status-text {
+    .info-box, .status-text {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -89,9 +88,14 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
     .primary-btn, .secondary-btn {
       width: 100%;
-      margin-top: 12px;
       padding: 12px;
       border: none;
       border-radius: 12px;
@@ -107,7 +111,6 @@
       max-height: 360px;
       border-radius: 12px;
       background: #000;
-      margin-top: 6px;
     }
     .style-controls {
       display: grid;
@@ -167,7 +170,7 @@
         <div class="brand-icon">AI</div>
         <div>
           <h1 class="brand-title">KHMER AI VIDEO TRANSLATOR</h1>
-          <p class="brand-subtitle">បកប្រែសំឡេង និង Subtitle វីដេអូមកជាភាសាខ្មែរ • ឥតគិតថ្លៃ</p>
+          <p class="brand-subtitle">រើសវីដេអូ • ដាក់អត្ថបទ • ឱ្យ Piseth & Sreymom និយាយ</p>
         </div>
       </div>
     </header>
@@ -180,38 +183,41 @@
     </section>
 
     <section class="card">
-      <h2>២. ការកំណត់ភាសា និង AI Backend</h2>
-      <label for="sourceLang">ភាសាដើមរបស់វីដេអូ</label>
-      <select id="sourceLang">
-        <option value="zh" selected>ចិន (Chinese)</option>
-        <option value="en">អង់គ្លេស (English)</option>
-        <option value="ja">ជប៉ុន (Japanese)</option>
-        <option value="ko">កូរ៉េ (Korean)</option>
-        <option value="th">ថៃ (Thai)</option>
-      </select>
-
-      <label for="targetLang">ភាសាបកប្រែ</label>
-      <select id="targetLang">
-        <option value="km" selected>ខ្មែរ (Khmer)</option>
-      </select>
+      <h2>២. ភាសា និងអត្ថបទពីវីដេអូ</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label for="sourceLang">ភាសាដើម</label>
+          <select id="sourceLang">
+            <option value="zh" selected>ចិន (Chinese)</option>
+            <option value="en">អង់គ្លេស (English)</option>
+            <option value="ja">ជប៉ុន (Japanese)</option>
+            <option value="ko">កូរ៉េ (Korean)</option>
+            <option value="th">ថៃ (Thai)</option>
+          </select>
+        </div>
+        <div>
+          <label for="targetLang">ភាសាបកប្រែ</label>
+          <select id="targetLang">
+            <option value="km" selected>ខ្មែរ (Khmer)</option>
+          </select>
+        </div>
+      </div>
 
       <label for="backendUrl">Hugging Face Space URL</label>
       <input type="text" id="backendUrl" value="https://khmersongai1110-khmer-sub-ai.hf.space" />
 
-      <div class="notice-box">
-        ប្រសិនបើ Space មិនទាន់ដំណើរការស្រង់សំឡេងពីវីដេអូដោយស្វ័យប្រវត្តិទេ អ្នកអាច Paste អត្ថបទស្រង់ចេញពីវីដេអូ (១ បន្ទាត់ = ១ វេននិយាយ) នៅខាងក្រោម រួចចុច «បំប្លែងជាបន្ទាត់និយាយ» ដើម្បីឱ្យ Piseth & Sreymom និយាយតាមវីដេអូបានភ្លាម។
+      <label for="rawTranscriptInput">អត្ថបទវីដេអូ (១ បន្ទាត់ = ១ ប្រយោគ)</label>
+      <textarea id="rawTranscriptInput" placeholder="Paste អត្ថបទស្រង់ចេញពីវីដេអូនៅទីនេះ...&#10;បន្ទាត់ទី ១ នឹងនិយាយដោយ Piseth&#10;បន្ទាត់ទី ២ នឹងនិយាយដោយ Sreymom"></textarea>
+
+      <div class="btn-row">
+        <button type="button" id="applyTranscriptBtn" class="secondary-btn">ប្រើអត្ថបទនេះនិយាយ</button>
+        <button type="button" id="startTranslateBtn" class="primary-btn">ស្រង់ពី AI Space</button>
       </div>
-
-      <label for="rawTranscriptInput">អត្ថបទស្រង់ចេញពីវីដេអូ (១ បន្ទាត់ ១ ប្រយោគ)</label>
-      <textarea id="rawTranscriptInput" placeholder="ឧទាហរណ៍៖&#10;បងពិសិដ្ឋ តើថ្ងៃនេះយើងទៅណា?&#10;ស្រីមុំ តោះយើងទៅជួបគ្នានៅទីនោះ។"></textarea>
-
-      <button type="button" id="applyTranscriptBtn" class="secondary-btn">បំប្លែងអត្ថបទវីដេអូជាបន្ទាត់និយាយ</button>
-      <button type="button" id="startTranslateBtn" class="primary-btn">សាកល្បងផ្ញើវីដេអូទៅ AI Space</button>
-      <div id="statusText" class="status-text">រួចរាល់សម្រាប់ជ្រើសរើសវីដេអូ ឬដាក់អត្ថបទពីវីដេអូ។</div>
+      <div id="statusText" class="status-text">រួចរាល់! ដាក់វីដេអូ រួច Paste អត្ថបទ ឬចុច «ស្រង់ពី AI Space»។</div>
     </section>
 
     <section class="card" id="resultSection">
-      <h2>៣. លទ្ធផល Subtitle & មើលវីដេអូ</h2>
+      <h2>៣. វីដេអូ និងសំឡេងតួអង្គ</h2>
       <video id="videoPlayer" controls playsinline webkit-playsinline></video>
 
       <div class="style-controls">
@@ -233,7 +239,7 @@
       </div>
 
       <div class="voice-panel">
-        <div class="voice-title">សាកល្បងសំឡេងតួអង្គ (Browser TTS)</div>
+        <div class="voice-title">សំឡេងតួអង្គ (Browser TTS)</div>
         <div class="voice-buttons">
           <button type="button" id="pisethBtn" class="voice-btn">Piseth (ប្រុស)</button>
           <button type="button" id="sreymomBtn" class="voice-btn female">Sreymom (ស្រី)</button>
@@ -261,8 +267,8 @@
       const voiceStatus = document.getElementById("voiceStatus");
 
       const defaultLines = [
-        "បងពិសិដ្ឋ តើអ្នកបានឃើញរឿងនេះនៅក្នុងវីដេអូទេ?",
-        "ស្រីមុំ ឃើញហើយ តោះយើងនិយាយបន្តតាមសាច់រឿងវីដេអូនេះ។"
+        "បងពិសិដ្ឋ តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូយ៉ាងម៉េចដែរ?",
+        "ស្រីមុំ តោះយើងនិយាយបន្តតាមអត្ថបទវីដេអូរបស់យើង។"
       ];
 
       let selectedFile = null;
@@ -297,15 +303,13 @@
             return;
           }
           selectedFile = file;
-          if (currentObjectUrl) {
-            URL.revokeObjectURL(currentObjectUrl);
-          }
+          if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
           currentObjectUrl = URL.createObjectURL(file);
           videoPlayer.src = currentObjectUrl;
           videoPlayer.load();
           const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
           videoInfo.textContent = `បានជ្រើសរើស៖ ${file.name || "វីដេអូពី iPhone"} (${sizeMB} MB)`;
-          statusText.textContent = "វីដេអូបានដាក់ចូលរួចរាល់! អ្នកអាច Paste អត្ថបទពីវីដេអូខាងលើ ឬចុចផ្ញើទៅ AI Space។";
+          statusText.textContent = "វីដេអូរួចរាល់! Paste អត្ថបទវីដេអូ រួចចុច «ប្រើអត្ថបទនេះនិយាយ» ឬ «ស្រង់ពី AI Space»។";
         });
       }
 
@@ -313,15 +317,12 @@
         applyTranscriptBtn.addEventListener("click", function () {
           const raw = (rawTranscriptInput && rawTranscriptInput.value || "").trim();
           if (!raw) {
-            statusText.textContent = "សូមវាយ ឬ Paste អត្ថបទស្រង់ចេញពីវីដេអូជាមុនសិន។";
+            statusText.textContent = "សូម Paste ឬវាយអត្ថបទវីដេអូក្នុងប្រអប់ជាមុនសិន។";
             return;
           }
-          const lines = raw
-            .split(/\r?\n/)
-            .map((l) => l.trim())
-            .filter(Boolean);
+          const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
           renderLines(lines.length ? lines : defaultLines);
-          statusText.textContent = `បានបំប្លែង ${lines.length} បន្ទាត់រួចរាល់! ចុច Piseth / Sreymom / ឆ្លាស់វេន ដើម្បីស្តាប់។`;
+          statusText.textContent = `បានត្រៀម ${lines.length} បន្ទាត់រួចរាល់! ចុច Piseth & Sreymom (ឆ្លាស់វេន) ដើម្បីស្តាប់។`;
           const resSec = document.getElementById("resultSection");
           if (resSec) resSec.scrollIntoView({ behavior: "smooth" });
         });
@@ -331,14 +332,14 @@
         startBtn.addEventListener("click", async function () {
           const spaceUrl = (backendUrlInput && backendUrlInput.value || "").trim().replace(/\/+$/, "");
           if (!selectedFile) {
-            statusText.textContent = "សូមជ្រើសរើសវីដេអូជាមុនសិន មុនពេលផ្ញើទៅ AI Space។";
+            statusText.textContent = "សូមជ្រើសរើសវីដេអូជាមុនសិន។";
             return;
           }
           if (!spaceUrl) {
-            statusText.textContent = "មិនមាន Space URL ទេ។ អ្នកអាច Paste អត្ថបទពីវីដេអូក្នុងប្រអប់ខាងលើដើម្បីប្រើសំឡេងតួអង្គបាន។";
+            statusText.textContent = "មិនមាន Space URL ទេ។";
             return;
           }
-          statusText.textContent = "កំពុងព្យាយាមភ្ជាប់ទៅ Hugging Face Space...";
+          statusText.textContent = "កំពុងស្រង់អត្ថបទពីវីដេអូតាម AI Space...";
           try {
             const formData = new FormData();
             formData.append("file", selectedFile);
@@ -349,9 +350,7 @@
               method: "POST",
               body: formData
             });
-            if (!res.ok) {
-              throw new Error("Space endpoint not ready");
-            }
+            if (!res.ok) throw new Error("API unavailable");
             const data = await res.json();
             const extractedLines = Array.isArray(data.lines)
               ? data.lines
@@ -360,12 +359,12 @@
             if (extractedLines.length) {
               if (rawTranscriptInput) rawTranscriptInput.value = extractedLines.join("\n");
               renderLines(extractedLines);
-              statusText.textContent = `ស្រង់ចេញពីវីដេអូបាន ${extractedLines.length} បន្ទាត់រួចរាល់!`;
+              statusText.textContent = `ស្រង់បាន ${extractedLines.length} បន្ទាត់ពីវីដេអូរួចរាល់!`;
             } else {
-              statusText.textContent = "Space បានឆ្លើយតប ប៉ុន្តែមិនមានអត្ថបទត្រឡប់មកវិញទេ។ អ្នកអាច Paste អត្ថបទដោយផ្ទាល់បាន។";
+              statusText.textContent = "មិនមានអត្ថបទត្រឡប់មកពី Space ទេ។";
             }
           } catch (err) {
-            statusText.textContent = "Space បច្ចុប្បន្នមិនទាន់មាន API /transcribe សកម្មទេ — អ្នកអាច Paste អត្ថបទស្រង់ពីវីដេអូក្នុងប្រអប់ខាងលើ រួចចុច «បំប្លែងអត្ថបទវីដេអូជាបន្ទាត់និយាយ» បានភ្លាម។";
+            statusText.textContent = "Space មិនទាន់សកម្មទេ — Paste អត្ថបទក្នុងប្រអប់ខាងលើ រួចចុច «ប្រើអត្ថបទនេះនិយាយ» បានភ្លាម។";
           }
         });
       }
@@ -403,9 +402,7 @@
 
       async function playSequence(mode) {
         stopRequested = false;
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         const lines = getLines();
         for (let i = 0; i < lines.length; i++) {
           if (stopRequested) break;
@@ -428,9 +425,7 @@
       document.getElementById("duetBtn").addEventListener("click", () => playSequence("duet"));
       document.getElementById("stopVoiceBtn").addEventListener("click", () => {
         stopRequested = true;
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         if (voiceStatus) voiceStatus.textContent = "បានបញ្ឈប់សំឡេង។";
       });
     })();
