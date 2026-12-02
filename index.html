@@ -2,7 +2,7 @@
 <html lang="km" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KHMER AI VIDEO TRANSLATOR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +22,7 @@
       --pink: #d92b7e;
       --green: #169c64;
       --red: #d93829;
+      --amber: #d98218;
     }
 
     * {
@@ -31,196 +32,153 @@
 
     body {
       margin: 0;
-      padding: 14px;
-      font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #1b113d 0%, var(--bg-main) 65%);
+      padding: 16px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: radial-gradient(circle at top, #1b103a 0%, var(--bg-main) 55%);
       color: var(--text);
       min-height: 100vh;
     }
 
-    .app {
-      max-width: 460px;
+    .container {
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .banner {
-      background: linear-gradient(135deg, #4b1d99 0%, #2a125c 100%);
-      border: 1px solid #7444d6;
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-    }
-
-    .ai-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .banner h1 {
-      margin: 0 0 4px 0;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .banner p {
-      margin: 0;
-      font-size: 13px;
-      color: #e6deff;
-      line-height: 1.5;
+      gap: 16px;
     }
 
     .card {
-      background: var(--bg-card);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-card-2) 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .card-title {
+    h2 {
       margin: 0 0 12px 0;
       font-size: 18px;
       font-weight: 700;
-      line-height: 1.35;
     }
 
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .file-box {
+    label {
       display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    label:first-of-type {
+      margin-top: 0;
+    }
+
+    select, input[type="text"], input[type="password"], textarea {
       width: 100%;
       background: var(--bg-input);
-      border: 1px dashed #5d439c;
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      color: #dfd4ff;
-      font-weight: 600;
+      padding: 11px 12px;
+      font-family: inherit;
       font-size: 14px;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--purple-2);
+    }
+
+    .upload-box {
+      border: 1.5px dashed #4a378a;
+      background: rgba(13, 9, 29, 0.75);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
       cursor: pointer;
+      display: block;
     }
 
-    input[type="file"] {
-      display: none;
+    .upload-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
     }
 
-    .video-info {
+    .file-info {
       margin-top: 8px;
       font-size: 13px;
       color: var(--muted);
       word-break: break-word;
     }
 
-    .field {
-      margin-bottom: 12px;
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 8px;
     }
 
-    .field:last-of-type {
-      margin-bottom: 0;
-    }
-
-    label.field-label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #e6e0fa;
-    }
-
-    select,
-    input[type="text"],
-    input[type="number"],
-    textarea {
+    .btn {
       width: 100%;
-      background: var(--bg-input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-
-    select:focus,
-    input:focus,
-    textarea:focus {
-      border-color: var(--purple-2);
-    }
-
-    .btn-primary {
-      width: 100%;
-      margin-top: 14px;
-      background: linear-gradient(135deg, var(--purple-2), var(--purple));
-      color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 13px;
+      padding: 13px 14px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
+      color: #fff;
       cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
     }
 
-    .btn-primary:active {
+    .btn:active {
       transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-purple {
+      background: linear-gradient(90deg, var(--purple), var(--purple-2));
+      margin-top: 14px;
+    }
+
+    .btn-amber {
+      background: linear-gradient(90deg, #b85d0b, var(--amber));
+      margin-top: 10px;
     }
 
     video {
       width: 100%;
-      max-height: 240px;
-      border-radius: 12px;
+      max-height: 360px;
+      border-radius: 14px;
       background: #000;
-      margin-bottom: 12px;
+      display: block;
     }
 
-    .style-grid {
+    .controls-row {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr 0.7fr;
+      grid-template-columns: 1fr 1fr auto;
       gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    input[type="color"] {
-      width: 100%;
-      height: 44px;
-      padding: 2px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg-input);
-      cursor: pointer;
+      margin-top: 12px;
+      align-items: end;
     }
 
     .tts-box {
-      background: var(--bg-card-2);
-      border: 1px solid #352766;
+      margin-top: 14px;
+      background: rgba(13, 9, 29, 0.7);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 12px;
     }
 
     .tts-title {
-      margin: 0 0 12px 0;
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .tts-grid {
@@ -229,181 +187,151 @@
       gap: 10px;
     }
 
-    .tts-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 10px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.3;
-      cursor: pointer;
-      min-height: 52px;
-    }
+    .btn-blue { background: var(--blue); }
+    .btn-pink { background: var(--pink); }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
 
-    .tts-btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-piseth { background: var(--blue); }
-    .btn-sreymom { background: var(--pink); }
-    .btn-alternate { background: var(--green); }
-    .btn-stop { background: var(--red); }
-
-    .tts-status {
-      margin-top: 12px;
+    .status-text {
+      margin-top: 10px;
       font-size: 13px;
-      color: #d8cfff;
-      min-height: 20px;
-      line-height: 1.45;
+      color: var(--muted);
+      line-height: 1.5;
+      white-space: pre-line;
     }
 
     .sub-list {
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
     }
 
-    .sub-row {
-      display: flex;
+    .sub-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
       gap: 8px;
       align-items: center;
     }
 
-    .sub-idx {
-      color: var(--muted);
+    .sub-index {
       font-size: 13px;
       font-weight: 700;
-      min-width: 28px;
-      text-align: right;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .sub-item input {
+      padding: 10px 12px;
+      font-size: 14px;
     }
 
     .export-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 14px;
     }
 
     .btn-secondary {
-      background: #231947;
-      color: #fff;
-      border: 1px solid #433182;
+      background: #241a47;
+      border: 1px solid #3f2f78;
+      color: var(--text);
+      padding: 12px;
       border-radius: 12px;
-      padding: 11px;
       font-family: inherit;
-      font-size: 13px;
       font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="banner">
-      <div class="ai-badge">AI</div>
-      <div>
-        <h1>KHMER AI VIDEO TRANSLATOR</h1>
-        <p>បកប្រែសំឡេង និង Subtitle វីដេអូមកជាភាសាខ្មែរ • ឥតគិតថ្លៃ</p>
-      </div>
-    </div>
-
+  <div class="container">
+    <!-- ១. ជ្រើសរើសវីដេអូ -->
     <div class="card">
-      <h2 class="card-title">១. ជ្រើសរើសវីដេអូពី iPhone</h2>
-      <label class="file-box" for="videoInput">
-        ជ្រើសរើសវីដេអូ (Photo Library / Files)
+      <h2>១. ជ្រើសរើសវីដេអូពី iPhone</h2>
+      <label class="upload-box" for="videoInput">
+        <strong>ជ្រើសរើសវីដេអូ (Photo Library / Files)</strong>
+        <span class="hint">គាំទ្រ .mp4, .mov, .m4v</span>
       </label>
-      <input id="videoInput" type="file" accept="video/*,.mp4,.mov" />
-      <div id="videoInfo" class="video-info">មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។</div>
+      <input id="videoInput" type="file" accept="video/*" style="display:none;" />
+      <div id="fileInfo" class="file-info">មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយ។</div>
     </div>
 
+    <!-- ២. ការកំណត់ភាសា និង AI -->
     <div class="card">
-      <h2 class="card-title">២. ការកំណត់ភាសា និង AI Backend</h2>
+      <h2>២. ការកំណត់ភាសា និង AI</h2>
 
-      <div class="field">
-        <label class="field-label" for="sourceLang">ភាសាដើមរបស់វីដេអូ</label>
-        <select id="sourceLang">
-          <option value="zh" selected>ចិន (Chinese)</option>
-          <option value="en">អង់គ្លេស (English)</option>
-          <option value="th">ថៃ (Thai)</option>
-          <option value="ja">ជប៉ុន (Japanese)</option>
-          <option value="ko">កូរ៉េ (Korean)</option>
-          <option value="km">ខ្មែរ (Khmer)</option>
-        </select>
+      <label for="sourceLang">ភាសាដើមរបស់វីដេអូ</label>
+      <select id="sourceLang">
+        <option value="Chinese" selected>ចិន (Chinese)</option>
+        <option value="English">អង់គ្លេស (English)</option>
+        <option value="Thai">ថៃ (Thai)</option>
+        <option value="Vietnamese">វៀតណាម (Vietnamese)</option>
+        <option value="Korean">កូរ៉េ (Korean)</option>
+        <option value="Japanese">ជប៉ុន (Japanese)</option>
+        <option value="Auto">ស្វ័យប្រវត្តិ (Auto Detect)</option>
+      </select>
+
+      <label for="targetLang">ភាសាបកប្រែ</label>
+      <select id="targetLang">
+        <option value="Khmer" selected>ខ្មែរ (Khmer)</option>
+      </select>
+
+      <label for="geminiApiKey">Gemini API Key (Free Tier ពី Google AI Studio)</label>
+      <input id="geminiApiKey" type="password" placeholder="បញ្ចូល AIzaSy... ដើម្បីវិភាគសំឡេងវីដេអូពិត" />
+
+      <div class="hint">
+        ចុចប៊ូតុង <b>«វិភាគ និងបកប្រែសំឡេងវីដេអូ (Gemini AI)»</b> ដើម្បីឱ្យ AI ស្តាប់សំឡេងពីវីដេអូដែលបានជ្រើសរើស ហើយបង្កើត Subtitle ខ្មែរពិតប្រាកដ។ ប្រសិនបើមិនទាន់មាន API Key ទេ អាចចុច <b>«ផ្ទុកគំរូ Subtitle ខ្មែរ»</b> ដើម្បីសាកល្បងកែ និងស្តាប់សំឡេងជាមុន។
       </div>
 
-      <div class="field">
-        <label class="field-label" for="targetLang">ភាសាបកប្រែ</label>
-        <select id="targetLang">
-          <option value="km" selected>ខ្មែរ (Khmer)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label class="field-label" for="spaceUrl">Hugging Face Space URL (Free CPU Backend)</label>
-        <input
-          id="spaceUrl"
-          type="text"
-          placeholder="ឧទាហរណ៍៖ https://khmersongai1110-khmer-sub-ai.hf.space"
-        />
-      </div>
-
-      <p class="muted" style="margin: 10px 0 0 0;">
-        ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួល និង Export SRT/TXT បានភ្លាមៗ។
-      </p>
-
-      <button id="startTranslateBtn" class="btn-primary" type="button">
-        ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ
+      <button id="aiAnalyzeBtn" class="btn btn-amber" type="button">
+        វិភាគ និងបកប្រែសំឡេងវីដេអូ (Gemini AI)
       </button>
+
+      <button id="demoTranslateBtn" class="btn btn-purple" type="button">
+        ផ្ទុកគំរូ Subtitle ខ្មែរ (សម្រាប់សាកល្បង)
+      </button>
+
+      <div id="aiStatus" class="status-text">ស្ថានភាព AI៖ រង់ចាំជ្រើសរើសវីដេអូ និង API Key។</div>
     </div>
 
+    <!-- ៣. វីដេអូ និងសំឡេងតួអង្គ -->
     <div class="card">
-      <h2 class="card-title">៣. វីដេអូ និងសំឡេងតួអង្គ</h2>
-
+      <h2>៣. វីដេអូ និងសំឡេងតួអង្គ</h2>
       <video id="videoPlayer" controls playsinline></video>
 
-      <div class="style-grid">
+      <div class="controls-row">
         <div>
-          <label class="field-label" for="subPosition">ទីតាំង</label>
-          <select id="subPosition">
+          <label for="subPos">ទីតាំង</label>
+          <select id="subPos">
             <option value="bottom" selected>ក្រោម</option>
             <option value="top">លើ</option>
           </select>
         </div>
-
         <div>
-          <label class="field-label" for="fontSizeInput">ទំហំអក្សរ (px)</label>
-          <input id="fontSizeInput" type="number" min="12" max="48" value="19" />
+          <label for="fontSizeInput">ទំហំអក្សរ (px)</label>
+          <input id="fontSizeInput" type="number" value="19" min="12" max="42" />
         </div>
-
         <div>
-          <label class="field-label" for="fontColorInput">ពណ៌អក្សរ</label>
-          <input id="fontColorInput" type="color" value="#ffd500" />
+          <label for="colorInput">ពណ៌អក្សរ</label>
+          <input id="colorInput" type="color" value="#ffd400" style="height:42px; width:56px; padding:2px; border-radius:10px;" />
         </div>
       </div>
 
       <div class="tts-box">
-        <h3 class="tts-title">សំឡេងតួអង្គ (Khmer Link TTS)</h3>
+        <div class="tts-title">សំឡេងតួអង្គ (Khmer Link TTS)</div>
         <div class="tts-grid">
-          <button id="btnPiseth" class="tts-btn btn-piseth" type="button">
-            Piseth (ប្រុស)
-          </button>
-          <button id="btnSreymom" class="tts-btn btn-sreymom" type="button">
-            Sreymom (ស្រី)
-          </button>
-          <button id="btnAlternate" class="tts-btn btn-alternate" type="button">
-            Piseth &amp; Sreymom<br />(ផ្លាស់វេន)
-          </button>
-          <button id="btnStop" class="tts-btn btn-stop" type="button">
-            បញ្ឈប់សំឡេង
-          </button>
+          <button id="btnPiseth" class="btn btn-blue" type="button">Piseth (ប្រុស)</button>
+          <button id="btnSreymom" class="btn btn-pink" type="button">Sreymom (ស្រី)</button>
+          <button id="btnDuet" class="btn btn-green" type="button">Piseth &amp; Sreymom (ផ្លាស់វេន)</button>
+          <button id="btnStop" class="btn btn-red" type="button">បញ្ឈប់សំឡេង</button>
         </div>
-        <div id="ttsStatus" class="tts-status">សំឡេង៖ កំពុងរង់ចាំចុចសាកល្បង។</div>
+        <div id="ttsStatus" class="status-text">សំឡេង៖ កំពុងរង់ចាំចុចសាកល្បង។</div>
       </div>
 
-      <div id="subtitleList" class="sub-list"></div>
+      <div id="subList" class="sub-list"></div>
 
       <div class="export-row">
         <button id="exportTxtBtn" class="btn-secondary" type="button">ទាញយក .TXT</button>
@@ -413,277 +341,284 @@
   </div>
 
   <script>
-    (() => {
-      const SAMPLE_LINES = [
-        'បងពិសិដ្ឋ តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូ',
-        'ស្រីមុំ តោះយើងនិយាយបន្តតាមអត្ថបទវីដេអូរបស់យើង',
-        '[ភ្លេងបើកឆាកយ៉ាងអស្ចារ្យ] តើមានរឿងអ្វីកើតឡើងបន្ទាប់ទៀត?'
-      ];
+    const videoInput = document.getElementById('videoInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const sourceLangEl = document.getElementById('sourceLang');
+    const geminiApiKeyEl = document.getElementById('geminiApiKey');
+    const aiAnalyzeBtn = document.getElementById('aiAnalyzeBtn');
+    const demoTranslateBtn = document.getElementById('demoTranslateBtn');
+    const aiStatus = document.getElementById('aiStatus');
+    const subList = document.getElementById('subList');
+    const ttsStatus = document.getElementById('ttsStatus');
+    const exportTxtBtn = document.getElementById('exportTxtBtn');
+    const exportSrtBtn = document.getElementById('exportSrtBtn');
 
-      const videoInput = document.getElementById('videoInput');
-      const videoInfo = document.getElementById('videoInfo');
-      const videoPlayer = document.getElementById('videoPlayer');
-      const subtitleList = document.getElementById('subtitleList');
-      const startTranslateBtn = document.getElementById('startTranslateBtn');
-      const spaceUrlInput = document.getElementById('spaceUrl');
-      const ttsStatus = document.getElementById('ttsStatus');
+    const btnPiseth = document.getElementById('btnPiseth');
+    const btnSreymom = document.getElementById('btnSreymom');
+    const btnDuet = document.getElementById('btnDuet');
+    const btnStop = document.getElementById('btnStop');
 
-      const btnPiseth = document.getElementById('btnPiseth');
-      const btnSreymom = document.getElementById('btnSreymom');
-      const btnAlternate = document.getElementById('btnAlternate');
-      const btnStop = document.getElementById('btnStop');
+    let selectedFile = null;
+    let subtitles = [
+      "បងពិសិដ្ឋ តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូ",
+      "ស្រីមុំ តោះយើងនិយាយបន្តតាមអត្ថបទវីដេអូរបស់យើង",
+      "[ភ្លេងបើកឆាកយ៉ាងអស្ចារ្យ] តើមានរឿងអ្វីកើតឡើង"
+    ];
 
-      const exportTxtBtn = document.getElementById('exportTxtBtn');
-      const exportSrtBtn = document.getElementById('exportSrtBtn');
+    const savedKey = localStorage.getItem('KHMER_GEMINI_API_KEY');
+    if (savedKey) {
+      geminiApiKeyEl.value = savedKey;
+    }
 
-      let currentAudio = null;
-      let isStopped = false;
-      let playToken = 0;
+    geminiApiKeyEl.addEventListener('change', () => {
+      localStorage.setItem('KHMER_GEMINI_API_KEY', geminiApiKeyEl.value.trim());
+    });
 
-      function setStatus(msg) {
-        ttsStatus.textContent = 'សំឡេង៖ ' + msg;
-      }
+    function renderSubtitles() {
+      subList.innerHTML = '';
+      subtitles.forEach((line, idx) => {
+        const row = document.createElement('div');
+        row.className = 'sub-item';
 
-      function renderSubtitleInputs(lines) {
-        subtitleList.innerHTML = '';
-        lines.forEach((line, idx) => {
-          const row = document.createElement('div');
-          row.className = 'sub-row';
+        const num = document.createElement('div');
+        num.className = 'sub-index';
+        num.textContent = `#${idx + 1}`;
 
-          const badge = document.createElement('span');
-          badge.className = 'sub-idx';
-          badge.textContent = '#' + (idx + 1);
-
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.className = 'sub-line-input';
-          inp.value = line;
-
-          row.appendChild(badge);
-          row.appendChild(inp);
-          subtitleList.appendChild(row);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = line;
+        input.addEventListener('input', (e) => {
+          subtitles[idx] = e.target.value;
         });
-      }
 
-      // ជ្រើសរើសវីដេអូពី iPhone
-      videoInput.addEventListener('change', () => {
-        const file = videoInput.files && videoInput.files[0];
-        if (!file) {
-          videoInfo.textContent = 'មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។';
-          return;
-        }
-        const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-        videoInfo.textContent = `បានជ្រើសរើស៖ ${file.name} (${sizeMb} MB)`;
-        const url = URL.createObjectURL(file);
-        videoPlayer.src = url;
+        row.appendChild(num);
+        row.appendChild(input);
+        subList.appendChild(row);
       });
+    }
 
-      // ប៊ូតុងចាប់ផ្តើមបកប្រែ (Demo ឬ ហៅ Space URL ប្រសិនបើមាន)
-      startTranslateBtn.addEventListener('click', () => {
-        const spaceUrl = spaceUrlInput.value.trim();
-        if (!spaceUrl) {
-          renderSubtitleInputs(SAMPLE_LINES);
-          setStatus('បានផ្ទុកគំរូអត្ថបទខ្មែរ។ ចុច Piseth ឬ Sreymom ដើម្បីសាកល្បងសំឡេងខ្មែរ។');
-          return;
-        }
-        renderSubtitleInputs(SAMPLE_LINES);
-        setStatus('បានភ្ជាប់ Space URL៖ ផ្ទុកអត្ថបទរួចរាល់សម្រាប់សាកល្បងសំឡេង។');
+    renderSubtitles();
+
+    videoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      selectedFile = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      fileInfo.textContent = `បានជ្រើសរើស៖ ${file.name} (${sizeMB} MB)`;
+      const url = URL.createObjectURL(file);
+      videoPlayer.src = url;
+      aiStatus.textContent = `ស្ថានភាព AI៖ ត្រៀមរួចរាល់សម្រាប់វិភាគ «${file.name}»។`;
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
+    }
 
-      // ត្រងយកតែប្រយោគខ្មែរស្អាត លុបលេខ ម៉ោង និងសញ្ញា [ភ្លេង/សំឡេង]
-      function cleanKhmerText(lines) {
-        return lines
-          .join(' ')
-          .replace(/^\s*\d+\s*$/gm, ' ')
-          .replace(/\d{2}:\d{2}:\d{2}[,\.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,\.]\d{3}/g, ' ')
-          .replace(/\[[^\]]*\]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim();
+    aiAnalyzeBtn.addEventListener('click', async () => {
+      const apiKey = geminiApiKeyEl.value.trim();
+      if (!apiKey) {
+        alert('សូមបញ្ចូល Gemini API Key ជាមុនសិន!');
+        return;
+      }
+      if (!selectedFile) {
+        alert('សូមជ្រើសរើសវីដេអូពី iPhone ជាមុនសិន!');
+        return;
       }
 
-      // បំបែកអត្ថបទជាឃ្លាខ្លីៗ ដើម្បីឱ្យ Link tl=km អានបានរលូន
-      function splitIntoChunks(text, maxLen = 150) {
-        if (!text) return [];
-        const parts = text.split(/(?<=[។!?\.?!])\s*/);
-        const chunks = [];
-        let current = '';
-
-        for (const part of parts) {
-          const piece = part.trim();
-          if (!piece) continue;
-
-          if (piece.length > maxLen) {
-            if (current) {
-              chunks.push(current.trim());
-              current = '';
-            }
-            const words = piece.split(/\s+/);
-            let sub = '';
-            for (const w of words) {
-              if ((sub + ' ' + w).trim().length > maxLen) {
-                if (sub) chunks.push(sub.trim());
-                sub = w;
-              } else {
-                sub = (sub + ' ' + w).trim();
-              }
-            }
-            if (sub) chunks.push(sub);
-          } else if ((current + ' ' + piece).trim().length > maxLen) {
-            chunks.push(current.trim());
-            current = piece;
-          } else {
-            current = (current + ' ' + piece).trim();
-          }
-        }
-
-        if (current) chunks.push(current.trim());
-        return chunks;
+      if (selectedFile.size > 20 * 1024 * 1024) {
+        const ok = confirm('វីដេអូមានទំហំធំជាង 20MB ដែលអាចយឺត ឬលើសកម្រិតផ្ញើផ្ទាល់ពី Browser។ តើចង់បន្តសាកល្បងទេ?');
+        if (!ok) return;
       }
 
-      function buildKhmerTtsUrl(sentence) {
-        return (
-          'https://translate.google.com/translate_tts?ie=UTF-8&q=' +
-          encodeURIComponent(sentence) +
-          '&tl=km&client=tw-ob'
-        );
-      }
+      localStorage.setItem('KHMER_GEMINI_API_KEY', apiKey);
+      aiAnalyzeBtn.disabled = true;
+      aiStatus.textContent = 'ស្ថានភាព AI៖ កំពុងរៀបចំវីដេអូ និងផ្ញើទៅកាន់ Gemini AI...';
 
-      function stopAudio(updateText = true) {
-        isStopped = true;
-        playToken += 1;
-        if (currentAudio) {
-          try {
-            currentAudio.pause();
-            currentAudio.currentTime = 0;
-            currentAudio.src = '';
-          } catch (_) {}
-          currentAudio = null;
-        }
-        if (updateText) {
-          setStatus('បានបញ្ឈប់សំឡេង។');
-        }
-      }
+      try {
+        const base64Data = await fileToBase64(selectedFile);
+        const mimeType = selectedFile.type || 'video/mp4';
+        const srcLang = sourceLangEl.value;
 
-      function playChunk(url, rate, token) {
-        return new Promise((resolve, reject) => {
-          if (isStopped || token !== playToken) {
-            return reject(new Error('STOPPED'));
-          }
-          const audio = new Audio(url);
-          audio.playbackRate = rate;
-          currentAudio = audio;
+        const prompt =
+          `សូមស្តាប់ និងវិភាគសំឡេងក្នុងវីដេអូនេះ (ភាសាដើម៖ ${srcLang}) រួចបកប្រែ/សម្រាយសាច់រឿងជាភាសាខ្មែរ។ ` +
+          `សូមឆ្លើយត្រឡប់មកវិញជាបញ្ជីឃ្លាខ្លីៗ ងាយស្រួលអាន និងធ្វើជា Subtitle ខ្មែរ (មួយឃ្លាមួយបន្ទាត់ មិនបាច់ដាក់លេខ ឬ timecode ទេ)។`;
 
-          audio.onended = () => {
-            if (currentAudio === audio) currentAudio = null;
-            resolve();
-          };
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-          audio.onerror = () => {
-            if (currentAudio === audio) currentAudio = null;
-            reject(new Error('AUDIO_ERROR'));
-          };
-
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(err => {
-              if (currentAudio === audio) currentAudio = null;
-              reject(err);
-            });
-          }
-        });
-      }
-
-      async function playKhmerVoice(mode) {
-        stopAudio(false);
-        isStopped = false;
-        const token = playToken;
-
-        const inputs = Array.from(document.querySelectorAll('.sub-line-input'));
-        const rawLines = inputs.map(i => i.value.trim()).filter(Boolean);
-        const cleaned = cleanKhmerText(rawLines);
-        const chunks = splitIntoChunks(cleaned, 150);
-
-        if (chunks.length === 0) {
-          setStatus('រកមិនឃើញអត្ថបទខ្មែរសម្រាប់អានទេ។');
-          return;
-        }
-
-        const rates =
-          mode === 'piseth'
-            ? [0.93]
-            : mode === 'sreymom'
-            ? [1.08]
-            : [0.93, 1.08];
-
-        const title =
-          mode === 'piseth'
-            ? 'Piseth (ប្រុស)'
-            : mode === 'sreymom'
-            ? 'Sreymom (ស្រី)'
-            : 'Piseth & Sreymom (ផ្លាស់វេន)';
-
-        for (let i = 0; i < chunks.length; i++) {
-          if (isStopped || token !== playToken) return;
-          const rate = rates[i % rates.length];
-          setStatus(`${title} — កំពុងអានឃ្លាទី ${i + 1}/${chunks.length}...`);
-
-          try {
-            const url = buildKhmerTtsUrl(chunks[i]);
-            await playChunk(url, rate, token);
-          } catch (err) {
-            if (isStopped || token !== playToken || (err && err.message === 'STOPPED')) return;
-            setStatus('មិនអាចចាក់សំឡេងពី Link ខ្មែរបាន (ពិនិត្យអ៊ីនធឺណិត ឬបើកលើ HTTPS/Safari)។');
-            return;
-          }
-        }
-
-        if (!isStopped && token === playToken) {
-          setStatus('បានអានចប់រួចរាល់!');
-        }
-      }
-
-      btnPiseth.addEventListener('click', () => playKhmerVoice('piseth'));
-      btnSreymom.addEventListener('click', () => playKhmerVoice('sreymom'));
-      btnAlternate.addEventListener('click', () => playKhmerVoice('alternate'));
-      btnStop.addEventListener('click', () => stopAudio(true));
-
-      function downloadFile(filename, content, mime) {
-        const blob = new Blob([content], { type: mime });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
-
-      exportTxtBtn.addEventListener('click', () => {
-        const lines = Array.from(document.querySelectorAll('.sub-line-input')).map(i => i.value.trim());
-        downloadFile('khmer_story.txt', lines.join('\n\n'), 'text/plain;charset=utf-8');
-      });
-
-      exportSrtBtn.addEventListener('click', () => {
-        const lines = Array.from(document.querySelectorAll('.sub-line-input')).map(i => i.value.trim());
-        const srt = lines
-          .map((txt, idx) => {
-            const startSec = idx * 4;
-            const endSec = startSec + 3.5;
-            const fmt = s => {
-              const hh = String(Math.floor(s / 3600)).padStart(2, '0');
-              const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-              const ss = String(Math.floor(s % 60)).padStart(2, '0');
-              const ms = String(Math.round((s % 1) * 1000)).padStart(3, '0');
-              return `${hh}:${mm}:${ss},${ms}`;
-            };
-            return `${idx + 1}\n${fmt(startSec)} --> ${fmt(endSec)}\n${txt}\n`;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                {
+                  inline_data: {
+                    mime_type: mimeType,
+                    data: base64Data
+                  }
+                },
+                { text: prompt }
+              ]
+            }]
           })
-          .join('\n');
-        downloadFile('khmer_subtitle.srt', srt, 'text/plain;charset=utf-8');
-      });
+        });
 
-      // បង្ហាញគំរូដំបូង
-      renderSubtitleInputs(SAMPLE_LINES);
-    })();
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error?.message || `HTTP ${response.status}`);
+        }
+
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const lines = rawText
+          .split(/\r?\n/)
+          .map(l => l.replace(/^\s*[-*•\d+.)]+\s*/, '').trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) {
+          throw new Error('AI មិនបានបញ្ជូនអត្ថបទត្រឡប់មកវិញទេ។');
+        }
+
+        subtitles = lines;
+        renderSubtitles();
+        aiStatus.textContent = `ស្ថានភាព AI៖ បកប្រែបាន ${lines.length} ឃ្លាដោយជោគជ័យ! អ្នកអាចកែអត្ថបទ ស្តាប់សំឡេង ឬទាញយក .SRT/.TXT បាន។`;
+      } catch (err) {
+        aiStatus.textContent = `ស្ថានភាព AI៖ បរាជ័យ — ${err.message}`;
+      } finally {
+        aiAnalyzeBtn.disabled = false;
+      }
+    });
+
+    demoTranslateBtn.addEventListener('click', () => {
+      subtitles = [
+        "បងពិសិដ្ឋ តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូ",
+        "ស្រីមុំ តោះយើងនិយាយបន្តតាមអត្ថបទវីដេអូរបស់យើង",
+        "[ភ្លេងបើកឆាកយ៉ាងអស្ចារ្យ] តើមានរឿងអ្វីកើតឡើង"
+      ];
+      renderSubtitles();
+      aiStatus.textContent = 'ស្ថានភាព AI៖ បានផ្ទុកគំរូ Subtitle ខ្មែររួចរាល់សម្រាប់សាកល្បង។';
+    });
+
+    // --- Khmer TTS via Audio ---
+    let isSpeaking = false;
+    let currentAudio = null;
+
+    function cleanTextForTTS(text) {
+      return text
+        .replace(/\[.*?\]/g, ' ')
+        .replace(/\(.*?\)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function stopTTS() {
+      isSpeaking = false;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.src = '';
+        currentAudio = null;
+      }
+      ttsStatus.textContent = 'សំឡេង៖ បានបញ្ឈប់។';
+    }
+
+    function playSingleChunk(text, rate) {
+      return new Promise((resolve, reject) => {
+        if (!isSpeaking) return resolve();
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=km&client=tw-ob`;
+        const audio = new Audio(url);
+        audio.playbackRate = rate;
+        currentAudio = audio;
+
+        audio.onended = () => resolve();
+        audio.onerror = () => reject(new Error('មិនអាចផ្ទុកសំឡេងពី Link បាន (អាចជាប់ CORS ឬបណ្តាញ)។'));
+
+        audio.play().catch(reject);
+      });
+    }
+
+    async function speakLines(mode) {
+      stopTTS();
+      const lines = subtitles.map(cleanTextForTTS).filter(Boolean);
+      if (!lines.length) {
+        ttsStatus.textContent = 'សំឡេង៖ មិនមានអត្ថបទសម្រាប់អានទេ។';
+        return;
+      }
+
+      isSpeaking = true;
+      for (let i = 0; i < lines.length; i++) {
+        if (!isSpeaking) break;
+        const voiceLabel =
+          mode === 'piseth' ? 'Piseth (ប្រុស)' :
+          mode === 'sreymom' ? 'Sreymom (ស្រី)' :
+          (i % 2 === 0 ? 'Piseth (ប្រុស)' : 'Sreymom (ស្រី)');
+
+        const rate =
+          mode === 'piseth' ? 0.92 :
+          mode === 'sreymom' ? 1.08 :
+          (i % 2 === 0 ? 0.92 : 1.08);
+
+        ttsStatus.textContent = `សំឡេង៖ កំពុងអានឃ្លាទី ${i + 1}/${lines.length} (${voiceLabel})...`;
+        try {
+          await playSingleChunk(lines[i], rate);
+        } catch (e) {
+          ttsStatus.textContent = `សំឡេង៖ ${e.message}`;
+          isSpeaking = false;
+          break;
+        }
+      }
+      if (isSpeaking) {
+        isSpeaking = false;
+        ttsStatus.textContent = 'សំឡេង៖ បានអានចប់រួចរាល់។';
+      }
+    }
+
+    btnPiseth.addEventListener('click', () => speakLines('piseth'));
+    btnSreymom.addEventListener('click', () => speakLines('sreymom'));
+    btnDuet.addEventListener('click', () => speakLines('duet'));
+    btnStop.addEventListener('click', stopTTS);
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    exportTxtBtn.addEventListener('click', () => {
+      downloadFile('khmer-subtitle.txt', subtitles.join('\n'));
+    });
+
+    function formatSrtTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${h}:${m}:${s},000`;
+    }
+
+    exportSrtBtn.addEventListener('click', () => {
+      let srt = '';
+      let t = 0;
+      subtitles.forEach((line, idx) => {
+        const dur = Math.max(3, Math.min(8, Math.ceil(line.length / 12)));
+        srt += `${idx + 1}\n${formatSrtTime(t)} --> ${formatSrtTime(t + dur)}\n${line}\n\n`;
+        t += dur;
+      });
+      downloadFile('khmer-subtitle.srt', srt.trim());
+    });
   </script>
 </body>
 </html>
