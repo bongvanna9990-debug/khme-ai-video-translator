@@ -44,15 +44,8 @@
       font-size: 18px;
       flex-shrink: 0;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 20px;
-    }
-    .brand-subtitle {
-      margin: 4px 0 0;
-      font-size: 13px;
-      opacity: 0.9;
-    }
+    .brand-title { margin: 0; font-size: 20px; }
+    .brand-subtitle { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
     .card {
       background: #1c1136;
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -60,17 +53,9 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 17px;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    select, input[type="text"], input[type="number"] {
+    h2 { margin: 0 0 12px; font-size: 17px; }
+    label { display: block; margin-top: 10px; margin-bottom: 6px; font-size: 14px; }
+    select, input[type="text"], input[type="number"], textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -78,6 +63,11 @@
       background: #120a24;
       color: #fff;
       font-size: 14px;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
     }
     .file-btn {
       display: block;
@@ -99,18 +89,19 @@
       font-size: 13px;
       line-height: 1.5;
     }
-    .primary-btn {
+    .primary-btn, .secondary-btn {
       width: 100%;
-      margin-top: 14px;
-      padding: 13px;
+      margin-top: 12px;
+      padding: 12px;
       border: none;
       border-radius: 12px;
-      background: #10b981;
       color: #fff;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
     }
+    .primary-btn { background: #10b981; }
+    .secondary-btn { background: #2563eb; }
     video {
       width: 100%;
       max-height: 360px;
@@ -131,11 +122,7 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .voice-title {
-      font-weight: 700;
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
+    .voice-title { font-weight: 700; margin-bottom: 10px; font-size: 15px; }
     .voice-buttons {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -153,10 +140,7 @@
     .voice-btn.female { background: #db2777; }
     .voice-btn.duet { background: #059669; }
     .voice-btn.stop { background: #dc2626; }
-    .voice-status {
-      margin-top: 10px;
-      font-size: 13px;
-    }
+    .voice-status { margin-top: 10px; font-size: 13px; }
     .sub-line-item {
       padding: 8px 10px;
       margin-bottom: 8px;
@@ -211,15 +195,19 @@
         <option value="km" selected>ខ្មែរ (Khmer)</option>
       </select>
 
-      <label for="backendUrl">Hugging Face Space URL (Free CPU Backend)</label>
-      <input type="text" id="backendUrl" placeholder="ឧទាហរណ៍៖ https://khmersongai1110-khmer-sub-ai.hf.space" />
+      <label for="backendUrl">Hugging Face Space URL</label>
+      <input type="text" id="backendUrl" value="https://khmersongai1110-khmer-sub-ai.hf.space" />
 
       <div class="notice-box">
-        ប្រសិនបើមិនទាន់ភ្ជាប់ Space URL ទេ ប្រព័ន្ធនឹងបង្ហាញគំរូ Subtitle ខ្មែរសម្រាប់សាកល្បងកែសម្រួលបានភ្លាមៗ។
+        ប្រសិនបើ Space មិនទាន់ដំណើរការស្រង់សំឡេងពីវីដេអូដោយស្វ័យប្រវត្តិទេ អ្នកអាច Paste អត្ថបទស្រង់ចេញពីវីដេអូ (១ បន្ទាត់ = ១ វេននិយាយ) នៅខាងក្រោម រួចចុច «បំប្លែងជាបន្ទាត់និយាយ» ដើម្បីឱ្យ Piseth & Sreymom និយាយតាមវីដេអូបានភ្លាម។
       </div>
 
-      <button type="button" id="startTranslateBtn" class="primary-btn">ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ</button>
-      <div id="statusText" class="status-text">រួចរាល់សម្រាប់ជ្រើសរើសវីដេអូ។</div>
+      <label for="rawTranscriptInput">អត្ថបទស្រង់ចេញពីវីដេអូ (១ បន្ទាត់ ១ ប្រយោគ)</label>
+      <textarea id="rawTranscriptInput" placeholder="ឧទាហរណ៍៖&#10;បងពិសិដ្ឋ តើថ្ងៃនេះយើងទៅណា?&#10;ស្រីមុំ តោះយើងទៅជួបគ្នានៅទីនោះ។"></textarea>
+
+      <button type="button" id="applyTranscriptBtn" class="secondary-btn">បំប្លែងអត្ថបទវីដេអូជាបន្ទាត់និយាយ</button>
+      <button type="button" id="startTranslateBtn" class="primary-btn">សាកល្បងផ្ញើវីដេអូទៅ AI Space</button>
+      <div id="statusText" class="status-text">រួចរាល់សម្រាប់ជ្រើសរើសវីដេអូ ឬដាក់អត្ថបទពីវីដេអូ។</div>
     </section>
 
     <section class="card" id="resultSection">
@@ -264,18 +252,20 @@
       const videoInput = document.getElementById("videoInput");
       const videoInfo = document.getElementById("videoInfo");
       const videoPlayer = document.getElementById("videoPlayer");
+      const applyTranscriptBtn = document.getElementById("applyTranscriptBtn");
+      const rawTranscriptInput = document.getElementById("rawTranscriptInput");
       const startBtn = document.getElementById("startTranslateBtn");
+      const backendUrlInput = document.getElementById("backendUrl");
       const statusText = document.getElementById("statusText");
       const listEl = document.getElementById("subtitleList");
       const voiceStatus = document.getElementById("voiceStatus");
 
-      const sampleLines = [
-        "សួស្តី! ថ្ងៃនេះយើងចាប់ផ្តើមដំណើរថ្មីជាមួយគ្នា។",
-        "កុំបារម្ភអី ខ្ញុំនឹងជួយអ្នករហូតដល់សម្រេចជោគជ័យ។",
-        "អរគុណច្រើនណា មានអ្នកនៅក្បែរទើបខ្ញុំមានកម្លាំងចិត្ត។",
-        "តោះ យើងចាប់ផ្តើមឥឡូវនេះទាំងអស់គ្នា!"
+      const defaultLines = [
+        "បងពិសិដ្ឋ តើអ្នកបានឃើញរឿងនេះនៅក្នុងវីដេអូទេ?",
+        "ស្រីមុំ ឃើញហើយ តោះយើងនិយាយបន្តតាមសាច់រឿងវីដេអូនេះ។"
       ];
 
+      let selectedFile = null;
       let currentObjectUrl = null;
       let stopRequested = false;
 
@@ -292,11 +282,11 @@
 
       function getLines() {
         if (!listEl || listEl.children.length === 0) {
-          renderLines(sampleLines);
+          renderLines(defaultLines);
         }
         const inputs = Array.from(listEl.querySelectorAll("input"));
         const texts = inputs.map((i) => i.value.trim()).filter(Boolean);
-        return texts.length ? texts : sampleLines;
+        return texts.length ? texts : defaultLines;
       }
 
       if (videoInput) {
@@ -306,6 +296,7 @@
             videoInfo.textContent = "មិនទាន់បានជ្រើសរើសវីដេអូនៅឡើយទេ។";
             return;
           }
+          selectedFile = file;
           if (currentObjectUrl) {
             URL.revokeObjectURL(currentObjectUrl);
           }
@@ -314,16 +305,68 @@
           videoPlayer.load();
           const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
           videoInfo.textContent = `បានជ្រើសរើស៖ ${file.name || "វីដេអូពី iPhone"} (${sizeMB} MB)`;
-          statusText.textContent = "វីដេអូបានដាក់ចូលរួចរាល់! អាចចុច «ចាប់ផ្តើមបកប្រែ Subtitle ខ្មែរ» បាន។";
+          statusText.textContent = "វីដេអូបានដាក់ចូលរួចរាល់! អ្នកអាច Paste អត្ថបទពីវីដេអូខាងលើ ឬចុចផ្ញើទៅ AI Space។";
+        });
+      }
+
+      if (applyTranscriptBtn) {
+        applyTranscriptBtn.addEventListener("click", function () {
+          const raw = (rawTranscriptInput && rawTranscriptInput.value || "").trim();
+          if (!raw) {
+            statusText.textContent = "សូមវាយ ឬ Paste អត្ថបទស្រង់ចេញពីវីដេអូជាមុនសិន។";
+            return;
+          }
+          const lines = raw
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean);
+          renderLines(lines.length ? lines : defaultLines);
+          statusText.textContent = `បានបំប្លែង ${lines.length} បន្ទាត់រួចរាល់! ចុច Piseth / Sreymom / ឆ្លាស់វេន ដើម្បីស្តាប់។`;
+          const resSec = document.getElementById("resultSection");
+          if (resSec) resSec.scrollIntoView({ behavior: "smooth" });
         });
       }
 
       if (startBtn) {
-        startBtn.addEventListener("click", function () {
-          renderLines(sampleLines);
-          statusText.textContent = "បកប្រែរួចរាល់! អ្នកអាចកែ Subtitle ឬសាកសំឡេងនៅផ្នែកទី ៣ បាន។";
-          const resSec = document.getElementById("resultSection");
-          if (resSec) resSec.scrollIntoView({ behavior: "smooth" });
+        startBtn.addEventListener("click", async function () {
+          const spaceUrl = (backendUrlInput && backendUrlInput.value || "").trim().replace(/\/+$/, "");
+          if (!selectedFile) {
+            statusText.textContent = "សូមជ្រើសរើសវីដេអូជាមុនសិន មុនពេលផ្ញើទៅ AI Space។";
+            return;
+          }
+          if (!spaceUrl) {
+            statusText.textContent = "មិនមាន Space URL ទេ។ អ្នកអាច Paste អត្ថបទពីវីដេអូក្នុងប្រអប់ខាងលើដើម្បីប្រើសំឡេងតួអង្គបាន។";
+            return;
+          }
+          statusText.textContent = "កំពុងព្យាយាមភ្ជាប់ទៅ Hugging Face Space...";
+          try {
+            const formData = new FormData();
+            formData.append("file", selectedFile);
+            formData.append("source_lang", document.getElementById("sourceLang").value);
+            formData.append("target_lang", document.getElementById("targetLang").value);
+
+            const res = await fetch(`${spaceUrl}/transcribe`, {
+              method: "POST",
+              body: formData
+            });
+            if (!res.ok) {
+              throw new Error("Space endpoint not ready");
+            }
+            const data = await res.json();
+            const extractedLines = Array.isArray(data.lines)
+              ? data.lines
+              : String(data.text || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+
+            if (extractedLines.length) {
+              if (rawTranscriptInput) rawTranscriptInput.value = extractedLines.join("\n");
+              renderLines(extractedLines);
+              statusText.textContent = `ស្រង់ចេញពីវីដេអូបាន ${extractedLines.length} បន្ទាត់រួចរាល់!`;
+            } else {
+              statusText.textContent = "Space បានឆ្លើយតប ប៉ុន្តែមិនមានអត្ថបទត្រឡប់មកវិញទេ។ អ្នកអាច Paste អត្ថបទដោយផ្ទាល់បាន។";
+            }
+          } catch (err) {
+            statusText.textContent = "Space បច្ចុប្បន្នមិនទាន់មាន API /transcribe សកម្មទេ — អ្នកអាច Paste អត្ថបទស្រង់ពីវីដេអូក្នុងប្រអប់ខាងលើ រួចចុច «បំប្លែងអត្ថបទវីដេអូជាបន្ទាត់និយាយ» បានភ្លាម។";
+          }
         });
       }
 
@@ -378,7 +421,7 @@
         }
       }
 
-      renderLines(sampleLines);
+      renderLines(defaultLines);
 
       document.getElementById("pisethBtn").addEventListener("click", () => playSequence("piseth"));
       document.getElementById("sreymomBtn").addEventListener("click", () => playSequence("sreymom"));
