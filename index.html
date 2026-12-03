@@ -96,7 +96,14 @@
       margin-top: 10px;
     }
 
-    select, input[type="password"], input[type="text"] {
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    select, input[type="password"], input[type="text"], input[type="url"] {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -122,6 +129,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -207,7 +215,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Dub to Khmer Split Button + Mode Popover */
     .dub-split-wrap {
       position: relative;
       margin-top: 12px;
@@ -326,7 +333,6 @@
 
     .step-btn.done .step-num { background: var(--green); }
 
-    /* AI Speech Recognition Processing Card */
     .ai-proc-card {
       display: none;
       margin-top: 12px;
@@ -540,6 +546,14 @@
         <input id="apiKeyInput" type="password" placeholder="Gemini API Key (AIzaSy... ពី AI Studio)" autocomplete="off" />
         <button id="sampleBtn" class="btn" type="button">គំរូ</button>
       </div>
+
+      <div class="row-flex">
+        <input id="customEndpointInput" type="url" placeholder="Link / Endpoint URL ផ្ទាល់ខ្លួន (ទុកទំនេរ = Gemini ផ្ទាល់)" />
+        <button id="saveEndpointBtn" class="btn" type="button">រក្សា</button>
+      </div>
+      <div class="field-hint">
+        Timeout ការពារគាំង: <strong>90 វិនាទី</strong> · បើមាន Proxy / Worker / Space URL អាចដាក់នៅទីនេះបាន។
+      </div>
     </div>
 
     <!-- Video Stage & Workflow Card -->
@@ -566,7 +580,7 @@
         <div id="progressFill" class="progress-fill"></div>
       </div>
 
-      <!-- Added Button 1: Dub to Khmer Split Button + Mode Selector -->
+      <!-- Dub to Khmer Split Button + Mode Selector -->
       <div class="dub-split-wrap">
         <div id="dubModePopover" class="dub-mode-popover">
           <button type="button" class="mode-option active" data-mode="full">
@@ -612,7 +626,7 @@
         </button>
       </div>
 
-      <!-- Added Button 2: AI Speech Recognition Processing Card -->
+      <!-- AI Speech Recognition Processing Card -->
       <div id="aiProcCard" class="ai-proc-card">
         <div class="ai-ring">AI</div>
         <div class="wave-bars" aria-hidden="true">
@@ -660,11 +674,14 @@
   </div>
 
   <script>
+    const REQUEST_TIMEOUT_MS = 90000; // 90 seconds timeout protection
+    const ENDPOINT_STORAGE_KEY = "khmer_dubber_custom_endpoint_v1";
+
     const state = {
       file: null,
       transcript: "",
       segments: [],
-      dubMode: "full", // "full" | "translate_only"
+      dubMode: "full",
       isPlayingVoice: false,
       timerInterval: null,
       procStartTime: 0
@@ -716,6 +733,29 @@
       $("aiProcCard").classList.remove("active");
     }
 
+    // Load saved custom endpoint
+    (function initSavedEndpoint() {
+      try {
+        const saved = localStorage.getItem(ENDPOINT_STORAGE_KEY);
+        if (saved) $("customEndpointInput").value = saved;
+      } catch (_) {}
+    })();
+
+    $("saveEndpointBtn").addEventListener("click", () => {
+      const val = $("customEndpointInput").value.trim();
+      try {
+        if (val) {
+          localStorage.setItem(ENDPOINT_STORAGE_KEY, val);
+          addLog("ENDPOINT", `បានរក្សា Link / Endpoint: ${val}`);
+        } else {
+          localStorage.removeItem(ENDPOINT_STORAGE_KEY);
+          addLog("ENDPOINT", "បានលុប Custom Endpoint — ប្រើ Gemini API ផ្ទាល់។");
+        }
+      } catch (_) {
+        addLog("ENDPOINT", "បានកំណត់ Endpoint សម្រាប់ session នេះ។");
+      }
+    });
+
     // Mode popover toggle
     $("dubModeToggleBtn").addEventListener("click", () => {
       $("dubModePopover").classList.toggle("open");
@@ -756,27 +796,60 @@
           const base64 = String(reader.result).split(",")[1];
           resolve(base64);
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error("មិនអាចអាន file វីដេអូបានទេ។"));
         reader.readAsDataURL(file);
       });
     }
 
+    function resolveTargetEndpoint(apiKey) {
+      const customUrl = $("customEndpointInput").value.trim();
+      const defaultGeminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      if (!customUrl) return defaultGeminiUrl;
+      if (customUrl.includes("generativelanguage.googleapis.com") && !customUrl.includes("key=") && apiKey) {
+        const sep = customUrl.includes("?") ? "&" : "?";
+        return `${customUrl}${sep}key=${encodeURIComponent(apiKey)}`;
+      }
+      return customUrl;
+    }
+
     async function callGemini(parts) {
       const apiKey = $("apiKeyInput").value.trim();
-      if (!apiKey) {
-        throw new Error("សូមបញ្ចូល Gemini API Key ជាមុនសិន។");
+      const customUrl = $("customEndpointInput").value.trim();
+      if (!apiKey && !customUrl) {
+        throw new Error("សូមបញ្ចូល Gemini API Key ឬ Link / Endpoint URL ជាមុនសិន។");
       }
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts }] })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error?.message || `HTTP ${res.status}`);
+
+      const endpoint = resolveTargetEndpoint(apiKey);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (apiKey) headers["x-goog-api-key"] = apiKey;
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts }],
+            apiKey
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || data?.message || `HTTP ${res.status}`);
+        }
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text || "";
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          throw new Error("ហួសពេលកំណត់ (Timeout 90s) — វីដេអូអាចធំពេកសម្រាប់ Safari សូមសាកឃ្លីបខ្លីជាងមុន។");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timeoutId);
       }
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
     async function runTranscribe() {
@@ -784,11 +857,11 @@
         throw new Error("សូមជ្រើសរើសវីដេអូជាមុនសិន។");
       }
       if (state.file.size > 20 * 1024 * 1024) {
-        addLog("WARN", "វីដេអូធំជាង 20MB អាចយឺតលើ iPhone Safari សូមប្រើឃ្លីបខ្លីបើមានបញ្ហា។");
+        addLog("WARN", "វីដេអូធំជាង 20MB អាចយឺត ឬ Timeout (90s) លើ iPhone Safari។");
       }
       showProcessingCard("Analyzing video speech & finalizing segment boundaries.");
       setProgress(25);
-      addLog("TRANSCRIBE", "កំពុងវិភាគសំឡេងពីវីដេអូ...");
+      addLog("TRANSCRIBE", "កំពុងវិភាគសំឡេងពីវីដេអូ (Timeout 90s)...");
       const base64Data = await fileToBase64(state.file);
       const mimeType = state.file.type || "video/mp4";
       const lang = $("sourceLang").value;
@@ -796,6 +869,9 @@
         { inlineData: { mimeType, data: base64Data } },
         { text: `Transcribe all spoken ${lang} dialogue in this video clearly with rough timestamps like [00:01]. Return plain text only.` }
       ]);
+      if (!text.trim()) {
+        throw new Error("AI មិនបានត្រឡប់អត្ថបទសំឡេងមកវិញទេ។");
+      }
       state.transcript = text.trim();
       setProgress(50);
       $("step1Btn").classList.add("done");
@@ -901,7 +977,6 @@
       addLog("VOICE", "ចាក់សំឡេងខ្មែរចប់រួចរាល់។");
     }
 
-    // Dub to Khmer button (Mode aware)
     $("dubToKhmerBtn").addEventListener("click", async () => {
       try {
         await runTranscribe();
@@ -959,7 +1034,6 @@
       addLog("VOICE", "បានបញ្ឈប់សំឡេង។");
     });
 
-    // Fixed Copy button with iOS fallback
     $("copyLogsBtn").addEventListener("click", async () => {
       const text = $("logList").innerText.trim();
       if (!text) return;
@@ -987,7 +1061,6 @@
       document.body.removeChild(ta);
     });
 
-    // Fixed Clear button
     $("clearAllBtn").addEventListener("click", () => {
       state.isPlayingVoice = false;
       if ("speechSynthesis" in window) {
@@ -1004,7 +1077,6 @@
       addLog("CLEAR", "បានសម្អាត KHMER SCRIPT និង SYSTEM DIAGNOSTICS រួចរាល់។");
     });
 
-    // Sample button
     $("sampleBtn").addEventListener("click", () => {
       state.segments = [
         { time: "00:01", speaker: "Piseth", khmer: "សួស្តី! ថ្ងៃនេះយើងសាកល្បងប្រព័ន្ធបកប្រែ និងបញ្ចូលសំឡេងខ្មែរ។" },
@@ -1038,7 +1110,7 @@
       addLog("EXPORT", "សូមប្រើប៊ូតុង Replay ដើម្បីមើលវីដេអូរួមជាមួយ Subtitle ខ្មែរផ្ទាល់លើ iPhone។");
     });
 
-    addLog("SYSTEM", "KHMER AI DUBBER រួចរាល់សម្រាប់ប្រើប្រាស់។");
+    addLog("SYSTEM", "KHMER AI DUBBER រួចរាល់សម្រាប់ប្រើប្រាស់ (Timeout: 90s)។");
   </script>
 </body>
 </html>
