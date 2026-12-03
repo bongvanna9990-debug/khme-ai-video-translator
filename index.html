@@ -2,11 +2,11 @@
 <html lang="km" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KHMER AI DUBBER &amp; TRANSLATOR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #080514;
@@ -22,25 +22,20 @@
       --green: #16a368;
       --blue: #2d5cf6;
       --pink: #c92a76;
-      --amber: #d98218;
-      --red: #d6362c;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 14px;
-      font-family: 'Kantumruy Pro', sans-serif;
-      background: radial-gradient(circle at top, #1d103d 0%, var(--bg-main) 58%);
+      padding: 16px 12px 60px;
+      font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #1d1140 0%, var(--bg-main) 65%);
       color: var(--text);
       min-height: 100vh;
     }
 
-    .container {
+    .app-wrap {
       max-width: 540px;
       margin: 0 auto;
       display: flex;
@@ -49,951 +44,1001 @@
     }
 
     .card {
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-card-2) 100%);
+      background: linear-gradient(180deg, rgba(23, 16, 48, 0.96), rgba(14, 9, 30, 0.98));
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6c35de, #18b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .pill-users {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #241947;
-      border: 1px solid #3c2a75;
-      color: #c7b8ff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      margin-top: 4px;
-    }
-
-    .api-mini {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .api-mini input, .api-mini select {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 9px 10px;
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .api-mini input {
-      flex: 1;
-    }
-
-    .upload-zone {
+    .header-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      border: 1.5px dashed #533b9e;
-      background: rgba(16, 11, 34, 0.85);
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
+      margin-bottom: 12px;
     }
 
-    .upload-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #7a42f4, #b545e8);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple-2), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 700;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
-    .upload-text strong {
-      display: block;
-      font-size: 14px;
-      line-height: 1.4;
+    .title-group h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
 
-    .upload-text span {
-      display: block;
+    .pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(140, 82, 255, 0.18);
+      border: 1px solid rgba(140, 82, 255, 0.35);
+      color: #d8c8ff;
       font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
     }
 
-    .video-stage {
-      position: relative;
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    select, input[type="password"], input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .upload-box {
+      border: 1.5px dashed #5b439c;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(25, 16, 54, 0.65);
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .video-box {
       margin-top: 12px;
       border-radius: 16px;
       overflow: hidden;
       background: #000;
       border: 1px solid var(--border);
+      position: relative;
     }
 
     video {
       width: 100%;
       max-height: 360px;
       display: block;
-      object-fit: contain;
       background: #000;
     }
 
-    .live-sub {
+    .subtitle-overlay {
       position: absolute;
       left: 10px;
       right: 10px;
-      bottom: 44px;
-      text-align: center;
-      pointer-events: none;
-      font-size: 17px;
-      font-weight: 700;
+      bottom: 12px;
+      background: rgba(8, 5, 20, 0.85);
+      border: 1px solid rgba(140, 82, 255, 0.5);
       color: #fff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.9);
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.35);
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 15px;
+      display: none;
+      pointer-events: none;
     }
 
-    .orig-audio-row {
+    .audio-bar-wrap {
+      margin-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    .orig-audio-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--purple-2);
-    }
-
     .progress-track {
       height: 5px;
+      width: 100%;
       border-radius: 999px;
-      background: #1d143b;
+      background: rgba(255, 255, 255, 0.1);
+      margin-top: 8px;
       overflow: hidden;
-      margin-top: 10px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #18b6d4, #8c52ff, #e040fb);
+      background: linear-gradient(90deg, var(--purple-2), var(--cyan));
       transition: width 0.25s ease;
     }
 
-    .step-stack {
+    /* Dub to Khmer Split Button + Mode Popover */
+    .dub-split-wrap {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .dub-mode-popover {
+      display: none;
+      background: #f6f4ff;
+      color: #16102b;
+      border-radius: 16px;
+      padding: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      border: 1px solid #d7cef5;
+    }
+
+    .dub-mode-popover.open { display: block; }
+
+    .mode-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #16102b;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mode-option.active {
+      background: rgba(108, 53, 222, 0.14);
+      border: 1px solid rgba(108, 53, 222, 0.35);
+    }
+
+    .mode-title { font-weight: 700; font-size: 14px; display: block; }
+    .mode-desc { font-size: 12px; color: #4b4368; display: block; margin-top: 2px; }
+
+    .split-btn-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+    }
+
+    .dub-main-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dub-mode-btn {
+      background: rgba(0, 0, 0, 0.16);
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .step-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       margin-top: 12px;
     }
 
     .step-btn {
       width: 100%;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      text-align: left;
-      background: #140d2b;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
       cursor: pointer;
-    }
-
-    .step-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+      text-align: left;
     }
 
     .step-num {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      background: #2b1f54;
+      background: var(--purple);
       color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .step-btn.done .step-num {
-      background: var(--green);
+    .step-btn.done .step-num { background: var(--green); }
+
+    /* AI Speech Recognition Processing Card */
+    .ai-proc-card {
+      display: none;
+      margin-top: 12px;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      background: radial-gradient(circle at top, #271754, #100924 75%);
+      border: 1px solid #49318c;
     }
 
-    .step-btn.active .step-num {
-      background: var(--purple-2);
-    }
+    .ai-proc-card.active { display: block; }
 
-    .diag-box {
-      background: #0a0717;
-      border: 1px solid #261b4a;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .diag-head {
+    .ai-ring {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+      background: linear-gradient(#150c2e, #150c2e) padding-box,
+                  linear-gradient(135deg, var(--purple-2), var(--cyan)) border-box;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .diag-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
+      justify-content: center;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      font-size: 16px;
+      color: #a9e8ff;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      margin: 8px 0 12px;
+    }
+
+    .wave-bars span {
+      width: 4px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--cyan), var(--purple-2));
+      animation: wavePulse 1s infinite ease-in-out;
+    }
+
+    .wave-bars span:nth-child(2) { height: 22px; animation-delay: 0.1s; }
+    .wave-bars span:nth-child(3) { height: 30px; animation-delay: 0.2s; }
+    .wave-bars span:nth-child(4) { height: 18px; animation-delay: 0.3s; }
+    .wave-bars span:nth-child(5) { height: 28px; animation-delay: 0.4s; }
+    .wave-bars span:nth-child(6) { height: 15px; animation-delay: 0.5s; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    .proc-status-label {
+      font-size: 12px;
+      color: #38e2b0;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .proc-detail {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e9e3ff;
+      margin-bottom: 6px;
+    }
+
+    .proc-timer {
+      font-size: 12px;
       color: var(--muted);
     }
 
-    .dots {
-      display: inline-flex;
-      gap: 5px;
-    }
-
-    .dots i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
+    .diag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
     .online-badge {
       background: rgba(22, 163, 104, 0.18);
-      border: 1px solid rgba(22, 163, 104, 0.5);
+      border: 1px solid rgba(22, 163, 104, 0.45);
       color: #4ade80;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .diag-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
     }
 
-    .mini-btn {
-      background: #1a1236;
-      border: 1px solid #312361;
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .log-area {
-      max-height: 130px;
+    .log-list {
+      max-height: 200px;
       overflow-y: auto;
+      background: #070412;
+      border: 1px solid #221744;
+      border-radius: 12px;
+      padding: 10px;
       font-size: 12px;
-      line-height: 1.5;
-      color: #d7cff7;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    .log-row {
+    .log-item {
       display: flex;
       gap: 8px;
       align-items: flex-start;
-    }
-
-    .log-time {
-      color: #7c70a8;
-      flex-shrink: 0;
+      line-height: 1.45;
     }
 
     .log-tag {
-      background: rgba(22, 163, 104, 0.2);
-      color: #4ade80;
+      padding: 1px 6px;
+      border-radius: 6px;
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 5px;
+      background: rgba(140, 82, 255, 0.25);
+      color: #d8c8ff;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
-    .script-head {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .action-grid-3 {
+    .script-grid-btns {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-top: 10px;
     }
 
-    .action-grid-2 {
+    .script-grid-btns-2 {
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 1fr 1.6fr;
       gap: 8px;
       margin-top: 8px;
     }
 
-    .btn-dark {
-      background: #221842;
-      border: 1px solid #38286e;
-      color: #fff;
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-export-vid {
-      background: linear-gradient(90deg, #169c64, #18b6d4);
+    .export-dub-btn {
+      background: linear-gradient(90deg, #15803d, #22c55e);
       border: none;
       color: #fff;
       border-radius: 12px;
-      padding: 11px 12px;
-      font-family: inherit;
-      font-size: 13px;
+      padding: 12px;
+      font-size: 14px;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
     }
 
-    .lines-wrap {
+    .script-lines {
       margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .line-card {
-      background: #0d081f;
-      border: 1px solid #25194a;
-      border-radius: 13px;
-      padding: 9px 10px;
-      display: grid;
-      grid-template-columns: 48px 86px 1fr 24px;
-      gap: 8px;
+    .script-line {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .script-line-top {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .line-time {
-      background: #1c1338;
-      color: #b7a8eb;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .voice-chip {
-      border: none;
-      border-radius: 999px;
-      padding: 5px 8px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .voice-piseth {
-      background: #2546a8;
-    }
-
-    .voice-sreymom {
-      background: #9e225d;
-    }
-
-    .line-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      padding: 3px 4px;
-      outline: none;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: #8c80b5;
-      font-size: 16px;
-      cursor: pointer;
-      padding: 0;
+    .script-line input {
+      padding: 8px 10px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header + API Key -->
+  <div class="app-wrap">
+    <!-- Top Settings Card -->
     <div class="card">
-      <div class="top-bar">
-        <div class="brand">
-          <div class="brand-icon">KM</div>
-          <div>
-            <div class="brand-title">KHMER AI DUBBER</div>
-            <div class="pill-users">Khmer voices · iPhone Ready</div>
-          </div>
+      <div class="header-row">
+        <div class="logo-badge">KM</div>
+        <div class="title-group">
+          <h1>KHMER AI DUBBER</h1>
+          <span class="pill">Khmer voices · iPhone Ready</span>
         </div>
-        <select id="sourceLang" style="width:auto; background:#0b071a; border:1px solid var(--border); color:#fff; border-radius:10px; padding:7px 10px; font-family:inherit; font-size:12px;">
-          <option value="Chinese" selected>ចិន (Chinese)</option>
-          <option value="English">អង់គ្លេស (English)</option>
-          <option value="Thai">ថៃ (Thai)</option>
-          <option value="Vietnamese">វៀតណាម (Vietnamese)</option>
-          <option value="Korean">កូរ៉េ (Korean)</option>
-          <option value="Auto">ស្វ័យប្រវត្តិ</option>
-        </select>
       </div>
 
-      <div class="api-mini">
-        <input id="apiKeyInput" type="password" placeholder="Gemini API Key (AIzaSy... ឬ AQ... ពី AI Studio)" />
-        <button id="loadDemoBtn" class="mini-btn" type="button">គំរូ</button>
+      <select id="sourceLang">
+        <option value="Chinese">ចិន (Chinese)</option>
+        <option value="English">អង់គ្លេស (English)</option>
+        <option value="Korean">កូរ៉េ (Korean)</option>
+        <option value="Japanese">ជប៉ុន (Japanese)</option>
+        <option value="Thai">ថៃ (Thai)</option>
+        <option value="Vietnamese">វៀតណាម (Vietnamese)</option>
+      </select>
+
+      <div class="row-flex">
+        <input id="apiKeyInput" type="password" placeholder="Gemini API Key (AIzaSy... ពី AI Studio)" autocomplete="off" />
+        <button id="sampleBtn" class="btn" type="button">គំរូ</button>
       </div>
     </div>
 
-    <!-- Upload + Video + Steps -->
+    <!-- Video Stage & Workflow Card -->
     <div class="card">
-      <label class="upload-zone" for="videoFileInput">
-        <div class="upload-badge">↑</div>
-        <div class="upload-text">
-          <strong id="uploadTitle">ជ្រើសរើសវីដេអូ · click to upload or change</strong>
-          <span id="uploadSub">MP4, MOV, WebM · រៀបចំសម្រាប់ iPhone Safari</span>
+      <label class="upload-box" for="videoFileInput">
+        <div class="upload-icon">↑</div>
+        <div>
+          <div id="uploadTitle" style="font-weight:700;font-size:15px;">ជ្រើសរើសវីដេអូ · click to upload or change</div>
+          <div id="uploadSub" style="font-size:12px;color:var(--muted);margin-top:2px;">MP4, MOV, WebM · រៀបចំសម្រាប់ iPhone Safari</div>
         </div>
       </label>
-      <input id="videoFileInput" type="file" accept="video/*" style="display:none;" />
+      <input id="videoFileInput" type="file" accept="video/*,.mov,.mp4,.webm" style="display:none;" />
 
-      <div class="video-stage">
-        <video id="videoEl" controls playsinline></video>
-        <div id="liveSubEl" class="live-sub"></div>
+      <div class="video-box">
+        <video id="videoPlayer" playsinline webkit-playsinline controls></video>
+        <div id="subtitleOverlay" class="subtitle-overlay"></div>
       </div>
 
-      <div class="orig-audio-row">
+      <div class="audio-bar-wrap">
         <span>Original audio</span>
-        <input id="origVolRange" type="range" min="0" max="100" value="0" />
-        <span id="origVolLabel">0%</span>
+        <span id="progressPercent">0%</span>
       </div>
-
       <div class="progress-track">
-        <div id="progressBar" class="progress-fill"></div>
+        <div id="progressFill" class="progress-fill"></div>
       </div>
 
-      <div class="step-stack">
-        <button id="stepTranscribeBtn" class="step-btn" type="button">
+      <!-- Added Button 1: Dub to Khmer Split Button + Mode Selector -->
+      <div class="dub-split-wrap">
+        <div id="dubModePopover" class="dub-mode-popover">
+          <button type="button" class="mode-option active" data-mode="full">
+            <div>
+              <span class="mode-title">✨ Dub All Process</span>
+              <span class="mode-desc">Transcribe → Translate → Auto Piseth/Sreymom voice &amp; play</span>
+            </div>
+            <span class="mode-check">✓</span>
+          </button>
+          <button type="button" class="mode-option" data-mode="translate_only">
+            <div>
+              <span class="mode-title">✏️ Translate Only</span>
+              <span class="mode-desc">Transcribe &amp; translate first so you can edit subtitles &amp; gender before audio</span>
+            </div>
+            <span class="mode-check"></span>
+          </button>
+        </div>
+
+        <div class="split-btn-group">
+          <button id="dubToKhmerBtn" class="dub-main-btn" type="button">
+            <span>✦ Dub to Khmer</span>
+          </button>
+          <button id="dubModeToggleBtn" class="dub-mode-btn" type="button">
+            <span id="dubModeLabel">Full Dub</span> ∨
+          </button>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <button id="step1Btn" class="step-btn" type="button">
           <span class="step-num">1</span>
-          <span id="step1Text">Transcribe &amp; វិភាគសំឡេងវីដេអូ</span>
+          <span>Transcribe &amp; វិភាគសំឡេងវីដេអូ</span>
         </button>
 
-        <button id="stepTranslateBtn" class="step-btn" type="button">
+        <button id="step2Btn" class="step-btn" type="button">
           <span class="step-num">2</span>
-          <span id="step2Text">Translate ទៅជាភាសាខ្មែរ</span>
+          <span>Translate ទៅជាភាសាខ្មែរ</span>
         </button>
 
-        <button id="stepVoiceBtn" class="step-btn" type="button">
+        <button id="step3Btn" class="step-btn" type="button">
           <span class="step-num">3</span>
-          <span id="step3Text">Khmer voice (Piseth &amp; Sreymom)</span>
+          <span>Khmer voice (Piseth &amp; Sreymom)</span>
         </button>
+      </div>
+
+      <!-- Added Button 2: AI Speech Recognition Processing Card -->
+      <div id="aiProcCard" class="ai-proc-card">
+        <div class="ai-ring">AI</div>
+        <div class="wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="proc-status-label">● AI SPEECH RECOGNITION</div>
+        <div id="procDetailText" class="proc-detail">Finalizing speech segment boundaries.</div>
+        <div id="procTimerText" class="proc-timer">Processing: 0:00 · please keep this tab open</div>
       </div>
     </div>
 
-    <!-- System Diagnostics -->
-    <div class="diag-box">
-      <div class="diag-head">
-        <div class="diag-title">
-          <span class="dots">
-            <i style="background:#ff5f56;"></i>
-            <i style="background:#ffbd2e;"></i>
-            <i style="background:#27c93f;"></i>
-          </span>
-          <span>&gt;_ SYSTEM DIAGNOSTICS</span>
-        </div>
+    <!-- System Diagnostics Card -->
+    <div class="card">
+      <div class="diag-top">
+        <span style="font-weight:700;font-size:13px;letter-spacing:0.5px;">●●● &gt;_ SYSTEM DIAGNOSTICS</span>
         <span class="online-badge">● ONLINE</span>
       </div>
 
       <div class="diag-actions">
-        <button id="stopVoiceBtn" class="mini-btn" type="button">■ បញ្ឈប់សំឡេង</button>
-        <button id="copyScriptBtn" class="mini-btn" type="button">❐ Copy</button>
-        <button id="clearLinesBtn" class="mini-btn" type="button">🗑 Clear</button>
+        <button id="stopVoiceBtn" class="btn" type="button">■ បញ្ឈប់សំឡេង</button>
+        <button id="copyLogsBtn" class="btn" type="button">❐ Copy</button>
+        <button id="clearAllBtn" class="btn" type="button">🗑 Clear</button>
       </div>
 
-      <div id="diagLog" class="log-area">
-        <div class="log-row">
-          <span class="log-time">READY</span>
-          <span class="log-tag">SUCCESS</span>
-          <span>ត្រៀមរួចរាល់។ ជ្រើសរើសវីដេអូ ដាក់ API Key រួចចុចជំហានទី 1 / 2 ឬចុច «គំរូ»។</span>
-        </div>
-      </div>
+      <div id="logList" class="log-list"></div>
     </div>
 
-    <!-- Khmer Script -->
+    <!-- Khmer Script Card -->
     <div class="card">
-      <div class="script-head">KHMER SCRIPT</div>
+      <div style="font-weight:700;font-size:13px;letter-spacing:0.5px;">KHMER SCRIPT</div>
 
-      <div class="action-grid-3">
-        <button id="voiceAllBtn" class="btn-dark" type="button">🔊 Voice</button>
-        <button id="replayBtn" class="btn-dark" type="button">▶ Replay</button>
-        <button id="exportTxtBtn" class="btn-dark" type="button">⬇ .txt</button>
+      <div class="script-grid-btns">
+        <button id="playVoiceBtn" class="btn" type="button">🔊 Voice</button>
+        <button id="replayBtn" class="btn" type="button">▶ Replay</button>
+        <button id="exportTxtBtn" class="btn" type="button">⬇ .txt</button>
       </div>
 
-      <div class="action-grid-2">
-        <button id="exportSrtBtn" class="btn-dark" type="button">⬇ .srt</button>
-        <button id="exportDubbedBtn" class="btn-export-vid" type="button">🎬 Export dubbed video</button>
+      <div class="script-grid-btns-2">
+        <button id="exportSrtBtn" class="btn" type="button">⬇ .srt</button>
+        <button id="exportDubBtn" class="export-dub-btn" type="button">🎬 Export dubbed video</button>
       </div>
 
-      <div id="scriptLines" class="lines-wrap"></div>
+      <div id="scriptLines" class="script-lines"></div>
     </div>
   </div>
 
   <script>
-    const videoFileInput = document.getElementById('videoFileInput');
-    const uploadTitle = document.getElementById('uploadTitle');
-    const uploadSub = document.getElementById('uploadSub');
-    const videoEl = document.getElementById('videoEl');
-    const liveSubEl = document.getElementById('liveSubEl');
-    const origVolRange = document.getElementById('origVolRange');
-    const origVolLabel = document.getElementById('origVolLabel');
-    const progressBar = document.getElementById('progressBar');
-    const apiKeyInput = document.getElementById('apiKeyInput');
-    const sourceLangEl = document.getElementById('sourceLang');
-    const loadDemoBtn = document.getElementById('loadDemoBtn');
+    const state = {
+      file: null,
+      transcript: "",
+      segments: [],
+      dubMode: "full", // "full" | "translate_only"
+      isPlayingVoice: false,
+      timerInterval: null,
+      procStartTime: 0
+    };
 
-    const stepTranscribeBtn = document.getElementById('stepTranscribeBtn');
-    const stepTranslateBtn = document.getElementById('stepTranslateBtn');
-    const stepVoiceBtn = document.getElementById('stepVoiceBtn');
-    const step1Text = document.getElementById('step1Text');
-    const step2Text = document.getElementById('step2Text');
+    const $ = (id) => document.getElementById(id);
 
-    const diagLog = document.getElementById('diagLog');
-    const stopVoiceBtn = document.getElementById('stopVoiceBtn');
-    const copyScriptBtn = document.getElementById('copyScriptBtn');
-    const clearLinesBtn = document.getElementById('clearLinesBtn');
-
-    const voiceAllBtn = document.getElementById('voiceAllBtn');
-    const replayBtn = document.getElementById('replayBtn');
-    const exportTxtBtn = document.getElementById('exportTxtBtn');
-    const exportSrtBtn = document.getElementById('exportSrtBtn');
-    const exportDubbedBtn = document.getElementById('exportDubbedBtn');
-    const scriptLinesEl = document.getElementById('scriptLines');
-
-    let selectedFile = null;
-    let rawTranscript = '';
-    let isSpeaking = false;
-    let currentAudio = null;
-
-    let items = [
-      { time: '00:01', voice: 'Piseth', text: 'នែ! តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូ' },
-      { time: '00:04', voice: 'Sreymom', text: 'មក ចូលទៅខាងក្នុងទៅ' },
-      { time: '00:07', voice: 'Piseth', text: 'ស្អីគេ? រត់ឱ្យលឿន!' },
-      { time: '00:10', voice: 'Sreymom', text: 'មកៗ មកតម្រង់ជួរទាំងអស់គ្នា' }
-    ];
-
-    const savedKey = localStorage.getItem('KHMER_GEMINI_KEY_V2');
-    if (savedKey) apiKeyInput.value = savedKey;
-
-    apiKeyInput.addEventListener('change', () => {
-      localStorage.setItem('KHMER_GEMINI_KEY_V2', apiKeyInput.value.trim());
-    });
+    function nowTime() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 8);
+    }
 
     function addLog(tag, msg) {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      const row = document.createElement('div');
-      row.className = 'log-row';
-      row.innerHTML = `<span class="log-time">${hh}:${mm}:${ss}</span><span class="log-tag">${tag}</span><span>${msg}</span>`;
-      diagLog.prepend(row);
+      const row = document.createElement("div");
+      row.className = "log-item";
+      row.innerHTML = `<span class="log-tag">${tag}</span><span>[${nowTime()}] ${escapeHtml(msg)}</span>`;
+      $("logList").prepend(row);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function setProgress(pct) {
-      progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      const clamped = Math.max(0, Math.min(100, pct));
+      $("progressPercent").textContent = `${Math.round(clamped)}%`;
+      $("progressFill").style.width = `${clamped}%`;
     }
 
-    videoEl.volume = 0;
-    origVolRange.addEventListener('input', () => {
-      const v = Number(origVolRange.value);
-      videoEl.volume = v / 100;
-      origVolLabel.textContent = `${v}%`;
+    function showProcessingCard(detailText) {
+      $("procDetailText").textContent = detailText;
+      $("aiProcCard").classList.add("active");
+      state.procStartTime = Date.now();
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - state.procStartTime) / 1000);
+        const mm = Math.floor(sec / 60);
+        const ss = String(sec % 60).padStart(2, "0");
+        $("procTimerText").textContent = `Processing: ${mm}:${ss} · please keep this tab open`;
+      }, 500);
+    }
+
+    function hideProcessingCard() {
+      clearInterval(state.timerInterval);
+      $("aiProcCard").classList.remove("active");
+    }
+
+    // Mode popover toggle
+    $("dubModeToggleBtn").addEventListener("click", () => {
+      $("dubModePopover").classList.toggle("open");
     });
 
-    videoFileInput.addEventListener('change', (e) => {
+    document.querySelectorAll(".mode-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-option").forEach((b) => {
+          b.classList.remove("active");
+          b.querySelector(".mode-check").textContent = "";
+        });
+        btn.classList.add("active");
+        btn.querySelector(".mode-check").textContent = "✓";
+        state.dubMode = btn.dataset.mode;
+        $("dubModeLabel").textContent = state.dubMode === "full" ? "Full Dub" : "Translate Only";
+        $("dubModePopover").classList.remove("open");
+        addLog("MODE", `បានជ្រើសរើសរបៀប: ${$("dubModeLabel").textContent}`);
+      });
+    });
+
+    // Video upload
+    $("videoFileInput").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      selectedFile = file;
+      state.file = file;
+      const url = URL.createObjectURL(file);
+      $("videoPlayer").src = url;
       const mb = (file.size / (1024 * 1024)).toFixed(2);
-      uploadTitle.textContent = `✓ ${file.name} · click to change`;
-      uploadSub.textContent = `${mb} MB · Ready for Transcribe & Translate`;
-      videoEl.src = URL.createObjectURL(file);
-      stepTranscribeBtn.classList.remove('done');
-      stepTranslateBtn.classList.remove('done');
-      stepVoiceBtn.classList.remove('done');
-      setProgress(15);
-      addLog('VIDEO', `បានផ្ទុក «${file.name}» (${mb} MB) រួចរាល់។`);
+      $("uploadTitle").textContent = `✓ ${file.name} · click to change`;
+      $("uploadSub").textContent = `${mb} MB · Ready for Transcribe & Translate`;
+      addLog("VIDEO", `បានផ្ទុកវីដេអូ ${file.name} (${mb} MB)`);
     });
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const res = String(reader.result || '');
-          resolve(res.includes(',') ? res.split(',')[1] : res);
+          const base64 = String(reader.result).split(",")[1];
+          resolve(base64);
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function callGemini(promptText) {
-      const key = apiKeyInput.value.trim();
-      if (!key) throw new Error('សូមបញ្ចូល Gemini API Key ជាមុនសិន។');
-      if (!selectedFile) throw new Error('សូមជ្រើសរើសវីដេអូជាមុនសិន។');
-      localStorage.setItem('KHMER_GEMINI_KEY_V2', key);
-
-      const base64 = await fileToBase64(selectedFile);
-      const mimeType = selectedFile.type || 'video/mp4';
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-
+    async function callGemini(parts) {
+      const apiKey = $("apiKeyInput").value.trim();
+      if (!apiKey) {
+        throw new Error("សូមបញ្ចូល Gemini API Key ជាមុនសិន។");
+      }
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { inline_data: { mime_type: mimeType, data: base64 } },
-              { text: promptText }
-            ]
-          }]
-        })
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts }] })
       });
-
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    }
-
-    function formatSec(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(Math.floor(sec % 60)).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    stepTranscribeBtn.addEventListener('click', async () => {
-      stepTranscribeBtn.disabled = true;
-      stepTranscribeBtn.classList.add('active');
-      setProgress(35);
-      addLog('TRANSCRIBE', `កំពុងស្តាប់សំឡេងវីដេអូ (${sourceLangEl.value})...`);
-      try {
-        const txt = await callGemini(
-          `សូមស្តាប់សំឡេងក្នុងវីដេអូនេះ (${sourceLangEl.value}) ហើយសរសេរអត្ថបទនិយាយ/សាច់រឿងជាបន្ទាត់ខ្លីៗ។`
-        );
-        rawTranscript = txt.trim();
-        stepTranscribeBtn.classList.remove('active');
-        stepTranscribeBtn.classList.add('done');
-        step1Text.textContent = 'Transcribe រួចរាល់';
-        setProgress(55);
-        addLog('TRANSCRIBE', 'បានទាញអត្ថបទដើមពីវីដេអូជោគជ័យ។ ចុចជំហានទី 2 ដើម្បីបកប្រែខ្មែរ។');
-      } catch (err) {
-        stepTranscribeBtn.classList.remove('active');
-        addLog('ERROR', err.message);
-      } finally {
-        stepTranscribeBtn.disabled = false;
+      if (!res.ok) {
+        throw new Error(data?.error?.message || `HTTP ${res.status}`);
       }
-    });
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
 
-    stepTranslateBtn.addEventListener('click', async () => {
-      stepTranslateBtn.disabled = true;
-      stepTranslateBtn.classList.add('active');
+    async function runTranscribe() {
+      if (!state.file) {
+        throw new Error("សូមជ្រើសរើសវីដេអូជាមុនសិន។");
+      }
+      if (state.file.size > 20 * 1024 * 1024) {
+        addLog("WARN", "វីដេអូធំជាង 20MB អាចយឺតលើ iPhone Safari សូមប្រើឃ្លីបខ្លីបើមានបញ្ហា។");
+      }
+      showProcessingCard("Analyzing video speech & finalizing segment boundaries.");
+      setProgress(25);
+      addLog("TRANSCRIBE", "កំពុងវិភាគសំឡេងពីវីដេអូ...");
+      const base64Data = await fileToBase64(state.file);
+      const mimeType = state.file.type || "video/mp4";
+      const lang = $("sourceLang").value;
+      const text = await callGemini([
+        { inlineData: { mimeType, data: base64Data } },
+        { text: `Transcribe all spoken ${lang} dialogue in this video clearly with rough timestamps like [00:01]. Return plain text only.` }
+      ]);
+      state.transcript = text.trim();
+      setProgress(50);
+      $("step1Btn").classList.add("done");
+      addLog("TRANSCRIBE", "បានទាញអត្ថបទដើមរួចរាល់។");
+    }
+
+    async function runTranslate() {
+      const sourceText = state.transcript || $("scriptLines").innerText.trim();
+      if (!sourceText) {
+        throw new Error("មិនទាន់មានអត្ថបទដើមសម្រាប់បកប្រែទេ។");
+      }
+      showProcessingCard("Translating dialogue into natural Khmer subtitles...");
       setProgress(70);
-      addLog('TRANSLATE', 'កំពុងបកប្រែ និងរៀបចំ Khmer Script...');
-      try {
-        const extra = rawTranscript ? `\nអត្ថបទដើមដែលបានស្តាប់៖\n${rawTranscript}` : '';
-        const txt = await callGemini(
-          `សូមបកប្រែ និងសម្រាយសំឡេងវីដេអូនេះជាភាសាខ្មែរ។ ឆ្លើយតែបញ្ជីឃ្លាខ្លីៗ (មួយឃ្លាមួយបន្ទាត់ មិនបាច់ដាក់លេខ ឬ timecode ទេ)។${extra}`
-        );
-        const lines = txt
-          .split(/\r?\n/)
-          .map(l => l.replace(/^\s*[-*•\d+.)]+\s*/, '').trim())
-          .filter(Boolean);
-
-        if (!lines.length) throw new Error('AI មិនបានបញ្ជូនឃ្លាភាសាខ្មែរទេ។');
-
-        let t = 1;
-        items = lines.map((line, i) => {
-          const stamp = formatSec(t);
-          t += Math.max(3, Math.min(7, Math.ceil(line.length / 10)));
-          return {
-            time: stamp,
-            voice: i % 2 === 0 ? 'Piseth' : 'Sreymom',
-            text: line
-          };
-        });
-
-        renderItems();
-        stepTranslateBtn.classList.remove('active');
-        stepTranslateBtn.classList.add('done');
-        step2Text.textContent = `Translate រួច (${items.length} ឃ្លា)`;
-        setProgress(90);
-        addLog('TRANSLATE', `បកប្រែបាន ${items.length} ឃ្លាជាភាសាខ្មែររួចរាល់។`);
-      } catch (err) {
-        stepTranslateBtn.classList.remove('active');
-        addLog('ERROR', err.message);
-      } finally {
-        stepTranslateBtn.disabled = false;
+      addLog("TRANSLATE", "កំពុងបកប្រែទៅជាភាសាខ្មែរ...");
+      const prompt = `Translate the following lines into natural spoken Khmer for dubbing. Assign alternating character voice "Piseth" (male) and "Sreymom" (female). Return ONLY a valid JSON array of objects with keys: time (string), speaker ("Piseth" or "Sreymom"), khmer (string).\n\nInput:\n${sourceText}`;
+      const raw = await callGemini([{ text: prompt }]);
+      const cleanJson = raw.replace(/```json|```/gi, "").trim();
+      const parsed = JSON.parse(cleanJson);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        throw new Error("ទម្រង់លទ្ធផលបកប្រែមិនត្រឹមត្រូវ។");
       }
-    });
+      state.segments = parsed.map((item, idx) => ({
+        time: item.time || `00:${String(idx * 3 + 1).padStart(2, "0")}`,
+        speaker: item.speaker === "Sreymom" ? "Sreymom" : "Piseth",
+        khmer: String(item.khmer || "").trim()
+      }));
+      renderScriptLines();
+      setProgress(90);
+      $("step2Btn").classList.add("done");
+      addLog("TRANSLATE", `បានបកប្រែ ${state.segments.length} ឃ្លាចូល KHMER SCRIPT រួចរាល់។`);
+    }
 
-    function renderItems() {
-      scriptLinesEl.innerHTML = '';
-      items.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'line-card';
+    function renderScriptLines() {
+      const wrap = $("scriptLines");
+      wrap.innerHTML = "";
+      state.segments.forEach((seg, index) => {
+        const box = document.createElement("div");
+        box.className = "script-line";
+        box.innerHTML = `
+          <div class="script-line-top">
+            <span>⏱ ${escapeHtml(seg.time)}</span>
+            <select data-idx="${index}" class="speaker-select" style="width:auto;padding:4px 8px;font-size:12px;">
+              <option value="Piseth" ${seg.speaker === "Piseth" ? "selected" : ""}>Piseth (ប្រុស)</option>
+              <option value="Sreymom" ${seg.speaker === "Sreymom" ? "selected" : ""}>Sreymom (ស្រី)</option>
+            </select>
+          </div>
+          <input type="text" data-idx="${index}" class="khmer-input" value="${escapeHtml(seg.khmer)}" />
+        `;
+        wrap.appendChild(box);
+      });
 
-        const timeEl = document.createElement('div');
-        timeEl.className = 'line-time';
-        timeEl.textContent = item.time;
-
-        const voiceBtn = document.createElement('button');
-        voiceBtn.type = 'button';
-        voiceBtn.className = `voice-chip ${item.voice === 'Piseth' ? 'voice-piseth' : 'voice-sreymom'}`;
-        voiceBtn.textContent = item.voice === 'Piseth' ? '♂ Piseth' : '♀ Sreymom';
-        voiceBtn.addEventListener('click', () => {
-          items[idx].voice = items[idx].voice === 'Piseth' ? 'Sreymom' : 'Piseth';
-          renderItems();
+      wrap.querySelectorAll(".speaker-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          state.segments[Number(e.target.dataset.idx)].speaker = e.target.value;
         });
+      });
 
-        const input = document.createElement('input');
-        input.className = 'line-input';
-        input.value = item.text;
-        input.addEventListener('input', (e) => {
-          items[idx].text = e.target.value;
+      wrap.querySelectorAll(".khmer-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          state.segments[Number(e.target.dataset.idx)].khmer = e.target.value;
         });
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'del-btn';
-        delBtn.textContent = '×';
-        delBtn.addEventListener('click', () => {
-          items.splice(idx, 1);
-          renderItems();
-        });
-
-        card.appendChild(timeEl);
-        card.appendChild(voiceBtn);
-        card.appendChild(input);
-        card.appendChild(delBtn);
-        scriptLinesEl.appendChild(card);
       });
     }
 
-    renderItems();
-
-    loadDemoBtn.addEventListener('click', () => {
-      items = [
-        { time: '00:01', voice: 'Piseth', text: 'នែ! តើថ្ងៃនេះយើងចាប់ផ្តើមសាច់រឿងវីដេអូ' },
-        { time: '00:04', voice: 'Sreymom', text: 'មក ចូលទៅខាងក្នុងទៅ' },
-        { time: '00:07', voice: 'Piseth', text: 'ស្អីគេ? រត់ឱ្យលឿន!' },
-        { time: '00:10', voice: 'Sreymom', text: 'មកៗ មកតម្រង់ជួរទាំងអស់គ្នា' }
-      ];
-      renderItems();
-      stepTranscribeBtn.classList.add('done');
-      stepTranslateBtn.classList.add('done');
-      setProgress(100);
-      addLog('DEMO', 'បានផ្ទុកគំរូ KHMER SCRIPT រួចរាល់។');
-    });
-
-    function stopVoice() {
-      isSpeaking = false;
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.src = '';
-        currentAudio = null;
+    async function speakKhmerSegments() {
+      if (!state.segments.length) {
+        addLog("VOICE", "មិនមានឃ្លាភាសាខ្មែរសម្រាប់ចាក់សំឡេងទេ។");
+        return;
       }
-      liveSubEl.textContent = '';
-    }
+      state.isPlayingVoice = true;
+      $("step3Btn").classList.add("done");
+      addLog("VOICE", `កំពុងចាក់សំឡេងខ្មែរ ${state.segments.length} ឃ្លា...`);
 
-    function cleanForVoice(str) {
-      return str.replace(/\[.*?\]/g, ' ').replace(/\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
-    }
+      for (const seg of state.segments) {
+        if (!state.isPlayingVoice) break;
+        $("subtitleOverlay").style.display = "block";
+        $("subtitleOverlay").textContent = `[${seg.speaker}] ${seg.khmer}`;
 
-    function playLineAudio(text, rate) {
-      return new Promise((resolve, reject) => {
-        if (!isSpeaking) return resolve();
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=km&client=tw-ob`;
-        const audio = new Audio(url);
-        audio.playbackRate = rate;
-        currentAudio = audio;
-        audio.onended = () => resolve();
-        audio.onerror = () => reject(new Error('មិនអាចចាក់សំឡេងពី Link បាន (អាចជាប់ CORS)។'));
-        audio.play().catch(reject);
-      });
-    }
-
-    async function speakAllScript() {
-      stopVoice();
-      if (!items.length) return;
-      isSpeaking = true;
-      stepVoiceBtn.classList.add('active');
-      addLog('VOICE', `កំពុងចាក់សំឡេងខ្មែរ ${items.length} ឃ្លា...`);
-
-      for (let i = 0; i < items.length; i++) {
-        if (!isSpeaking) break;
-        const clean = cleanForVoice(items[i].text);
-        if (!clean) continue;
-        liveSubEl.textContent = items[i].text;
-        const rate = items[i].voice === 'Piseth' ? 0.92 : 1.08;
-        try {
-          await playLineAudio(clean, rate);
-        } catch (err) {
-          addLog('VOICE', err.message);
-          isSpeaking = false;
-          break;
+        if ("speechSynthesis" in window) {
+          await new Promise((resolve) => {
+            try {
+              window.speechSynthesis.cancel();
+              const utter = new SpeechSynthesisUtterance(seg.khmer);
+              utter.lang = "km-KH";
+              utter.pitch = seg.speaker === "Sreymom" ? 1.15 : 0.92;
+              utter.rate = 0.98;
+              utter.onend = resolve;
+              utter.onerror = () => resolve();
+              window.speechSynthesis.speak(utter);
+              setTimeout(resolve, Math.max(2500, seg.khmer.length * 90));
+            } catch (_) {
+              resolve();
+            }
+          });
+        } else {
+          await new Promise((r) => setTimeout(r, 2200));
         }
       }
 
-      isSpeaking = false;
-      liveSubEl.textContent = '';
-      stepVoiceBtn.classList.remove('active');
-      stepVoiceBtn.classList.add('done');
-      addLog('VOICE', 'ចាក់សំឡេងខ្មែរចប់រួចរាល់។');
+      state.isPlayingVoice = false;
+      $("subtitleOverlay").style.display = "none";
+      setProgress(100);
+      addLog("VOICE", "ចាក់សំឡេងខ្មែរចប់រួចរាល់។");
     }
 
-    stepVoiceBtn.addEventListener('click', speakAllScript);
-    voiceAllBtn.addEventListener('click', speakAllScript);
-    stopVoiceBtn.addEventListener('click', () => {
-      stopVoice();
-      addLog('VOICE', 'បានបញ្ឈប់សំឡេង។');
-    });
-
-    replayBtn.addEventListener('click', () => {
-      if (videoEl.src) {
-        videoEl.currentTime = 0;
-        videoEl.play().catch(() => {});
-      }
-      speakAllScript();
-    });
-
-    exportDubbedBtn.addEventListener('click', () => {
-      if (videoEl.src) {
-        videoEl.currentTime = 0;
-        videoEl.play().catch(() => {});
-      }
-      speakAllScript();
-      addLog('EXPORT', 'កំពុងចាក់វីដេអូ + Subtitle + សំឡេងខ្មែរ។ អាច Export .srt / .txt ដើម្បីភ្ជាប់ជាមួយ Editor វីដេអូបាន។');
-    });
-
-    copyScriptBtn.addEventListener('click', async () => {
-      const txt = items.map(x => `[${x.time}] (${x.voice}) ${x.text}`).join('\n');
+    // Dub to Khmer button (Mode aware)
+    $("dubToKhmerBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(txt);
-        addLog('COPY', 'បាន Copy អត្ថបទ KHMER SCRIPT រួចរាល់។');
-      } catch {
-        addLog('COPY', 'មិនអាច Copy ស្វ័យប្រវត្តិបានលើ Browser នេះ។');
+        await runTranscribe();
+        await runTranslate();
+        if (state.dubMode === "full") {
+          await speakKhmerSegments();
+        } else {
+          hideProcessingCard();
+          setProgress(100);
+          addLog("MODE", "Translate Only រួចរាល់ — អ្នកអាចកែអត្ថបទ ឬប្តូរសំឡេងមុនចុច Voice។");
+        }
+      } catch (err) {
+        hideProcessingCard();
+        addLog("ERROR", err.message || String(err));
       }
     });
 
-    clearLinesBtn.addEventListener('click', () => {
-      stopVoice();
-      items = [];
-      renderItems();
-      addLog('CLEAR', 'បានសម្អាតបញ្ជី KHMER SCRIPT។');
+    $("step1Btn").addEventListener("click", async () => {
+      try {
+        await runTranscribe();
+      } catch (err) {
+        addLog("ERROR", err.message || String(err));
+      } finally {
+        hideProcessingCard();
+      }
     });
 
-    function triggerDownload(filename, content) {
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    $("step2Btn").addEventListener("click", async () => {
+      try {
+        await runTranslate();
+      } catch (err) {
+        addLog("ERROR", err.message || String(err));
+      } finally {
+        hideProcessingCard();
+      }
+    });
+
+    $("step3Btn").addEventListener("click", speakKhmerSegments);
+    $("playVoiceBtn").addEventListener("click", speakKhmerSegments);
+
+    $("replayBtn").addEventListener("click", () => {
+      if ($("videoPlayer").src) {
+        $("videoPlayer").currentTime = 0;
+        $("videoPlayer").play().catch(() => {});
+      }
+      speakKhmerSegments();
+    });
+
+    $("stopVoiceBtn").addEventListener("click", () => {
+      state.isPlayingVoice = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      $("subtitleOverlay").style.display = "none";
+      addLog("VOICE", "បានបញ្ឈប់សំឡេង។");
+    });
+
+    // Fixed Copy button with iOS fallback
+    $("copyLogsBtn").addEventListener("click", async () => {
+      const text = $("logList").innerText.trim();
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          addLog("SYSTEM", "បានចម្លង Diagnostic log ចូល Clipboard។");
+          return;
+        }
+      } catch (_) {}
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        addLog("SYSTEM", "បានចម្លង Diagnostic log (fallback)។");
+      } catch (e) {
+        addLog("ERROR", "មិនអាចចម្លងដោយស្វ័យប្រវត្តិ សូមសង្កត់ចម្លងផ្ទាល់។");
+      }
+      document.body.removeChild(ta);
+    });
+
+    // Fixed Clear button
+    $("clearAllBtn").addEventListener("click", () => {
+      state.isPlayingVoice = false;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.segments = [];
+      state.transcript = "";
+      $("scriptLines").innerHTML = "";
+      $("logList").innerHTML = "";
+      $("subtitleOverlay").style.display = "none";
+      setProgress(0);
+      hideProcessingCard();
+      ["step1Btn", "step2Btn", "step3Btn"].forEach((id) => $(id).classList.remove("done"));
+      addLog("CLEAR", "បានសម្អាត KHMER SCRIPT និង SYSTEM DIAGNOSTICS រួចរាល់។");
+    });
+
+    // Sample button
+    $("sampleBtn").addEventListener("click", () => {
+      state.segments = [
+        { time: "00:01", speaker: "Piseth", khmer: "សួស្តី! ថ្ងៃនេះយើងសាកល្បងប្រព័ន្ធបកប្រែ និងបញ្ចូលសំឡេងខ្មែរ។" },
+        { time: "00:04", speaker: "Sreymom", khmer: "ច្បាស់ណាស់! យើងអាចកែអត្ថបទ និងជ្រើសរើសសំឡេងប្រុសស្រីបាន។" }
+      ];
+      renderScriptLines();
+      addLog("SAMPLE", "បានផ្ទុកឃ្លាគំរូ 2 ឃ្លាចូល KHMER SCRIPT។");
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
       a.download = filename;
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    exportTxtBtn.addEventListener('click', () => {
-      triggerDownload('khmer-script.txt', items.map(x => x.text).join('\n'));
-      addLog('EXPORT', 'បានទាញយក khmer-script.txt');
+    $("exportTxtBtn").addEventListener("click", () => {
+      const txt = state.segments.map((s) => `[${s.time}] (${s.speaker}) ${s.khmer}`).join("\n");
+      downloadFile("khmer_script.txt", txt, "text/plain;charset=utf-8");
     });
 
-    function toSrtClock(sec) {
-      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-      const s = String(Math.floor(sec % 60)).padStart(2, '0');
-      return `${h}:${m}:${s},000`;
-    }
-
-    exportSrtBtn.addEventListener('click', () => {
-      let srt = '';
-      let t = 0;
-      items.forEach((item, idx) => {
-        const dur = Math.max(3, Math.min(8, Math.ceil(item.text.length / 10)));
-        srt += `${idx + 1}\n${toSrtClock(t)} --> ${toSrtClock(t + dur)}\n${item.text}\n\n`;
-        t += dur;
-      });
-      triggerDownload('khmer-subtitle.srt', srt.trim());
-      addLog('EXPORT', 'បានទាញយក khmer-subtitle.srt');
+    $("exportSrtBtn").addEventListener("click", () => {
+      const srt = state.segments.map((s, i) => `${i + 1}\n00:00:01,000 --> 00:00:04,000\n[${s.speaker}] ${s.khmer}\n`).join("\n");
+      downloadFile("khmer_subtitles.srt", srt, "text/plain;charset=utf-8");
     });
+
+    $("exportDubBtn").addEventListener("click", () => {
+      addLog("EXPORT", "សូមប្រើប៊ូតុង Replay ដើម្បីមើលវីដេអូរួមជាមួយ Subtitle ខ្មែរផ្ទាល់លើ iPhone។");
+    });
+
+    addLog("SYSTEM", "KHMER AI DUBBER រួចរាល់សម្រាប់ប្រើប្រាស់។");
   </script>
 </body>
 </html>
