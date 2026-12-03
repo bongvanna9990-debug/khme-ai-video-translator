@@ -434,26 +434,63 @@
         return;
       }
 
-      const voices = window.speechSynthesis.getVoices() || [];
-      const kmVoice = voices.find((v) => /^km(-|_|$)/i.test(v.lang));
-      if (!kmVoice) {
-        addLog("VOICE", "iPhone Safari មិនមានសំឡេង km-KH ក្នុងម៉ាស៊ីនទេ — សូមភ្ជាប់ Khmer TTS Endpoint URL (Piseth / Sreymom) ដើម្បីបានសំឡេងខ្មែរពិត។");
-        return;
-      }
+            const endpointUrl = "https://khmersongai1110-khmer-sub-ai.hf.space/tts";
 
       try {
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.voice = kmVoice;
-        utter.lang = kmVoice.lang;
-        utter.onerror = (e) => {
-          addLog("VOICE", `TTS error: ${e.error || "playback failed"}`);
+        addLog("VOICE", "កំពុងផ្ញើអត្ថបទទៅកាន់ Khmer TTS...");
+        const res = await fetch(endpointUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: text,
+            voice: typeof selectedVoice !== "undefined" ? selectedVoice : "Piseth"
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`TTS HTTP ${res.status}`);
+        }
+
+        const contentType = res.headers.get("content-type") || "";
+        let audioUrl = "";
+
+        if (contentType.includes("application/json")) {
+          const data = await res.json();
+          if (data.audio_url) {
+            audioUrl = data.audio_url;
+          } else if (data.audio_base64) {
+            const bin = atob(data.audio_base64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const blob = new Blob([bytes], { type: "audio/mpeg" });
+            audioUrl = URL.createObjectURL(blob);
+          } else {
+            throw new Error("JSON មិនមាន audio_url ឬ audio_base64");
+          }
+        } else {
+          const blob = await res.blob();
+          audioUrl = URL.createObjectURL(blob);
+        }
+
+        if (window.__khmerAudioPlayer) {
+          window.__khmerAudioPlayer.pause();
+        }
+        const player = new Audio(audioUrl);
+        window.__khmerAudioPlayer = player;
+        player.onended = () => {
+          if (audioUrl.startsWith("blob:")) URL.revokeObjectURL(audioUrl);
         };
-        window.speechSynthesis.speak(utter);
-        addLog("VOICE", `កំពុងចាក់សំឡេង (${kmVoice.name})...`);
+        player.onerror = () => {
+          addLog("VOICE", "មិនអាចចាក់ file សំឡេងលើ iPhone Safari បានទេ។");
+        };
+
+        await player.play();
+        addLog("VOICE", "កំពុងចាក់សំឡេងខ្មែរពី TTS Endpoint...");
       } catch (err) {
-        addLog("VOICE", err.message || String(err));
+        addLog("VOICE", `TTS error: ${err.message || String(err)}`);
       }
     }
+
 
     $("toggleKeyBtn").addEventListener("click", () => {
       const inp = $("apiKeyInput");
