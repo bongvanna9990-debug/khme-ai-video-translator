@@ -230,13 +230,15 @@
 
   <script>
     const REQUEST_TIMEOUT_MS = 90000;
-    const DEFAULT_MODEL = "gemini-2.5-flash";
+    const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+    const KHMER_TTS_ENDPOINT = "";
     const $ = (id) => document.getElementById(id);
 
     let selectedFile = null;
     let sourceTranscript = "";
     let timerInterval = null;
     let elapsedSeconds = 0;
+    let currentAudio = null;
 
     function addLog(type, message) {
       const now = new Date().toLocaleTimeString("en-GB", { hour12: false });
@@ -384,25 +386,70 @@
       }
     }
 
-    function speakKhmer() {
+    function stopAllAudio() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      if (currentAudio) {
+        try {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        } catch (_) {}
+        currentAudio = null;
+      }
+    }
+
+    async function speakKhmer() {
       const text = $("khmerScriptArea").value.trim();
       if (!text) {
         addLog("VOICE", "មិនមានឃ្លាភាសាខ្មែរសម្រាប់ចាក់សំឡេងទេ។");
         return;
       }
+
+      stopAllAudio();
+
+      if (KHMER_TTS_ENDPOINT) {
+        try {
+          addLog("VOICE", "កំពុងស្នើសំឡេងខ្មែរពី TTS Server...");
+          const res = await fetch(KHMER_TTS_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text, lang: "km" })
+          });
+          if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          currentAudio = new Audio(url);
+          currentAudio.onended = () => URL.revokeObjectURL(url);
+          await currentAudio.play();
+          addLog("VOICE", "កំពុងចាក់សំឡេងខ្មែរពី TTS Server...");
+          return;
+        } catch (err) {
+          addLog("VOICE", `TTS Server error: ${err.message || err}`);
+        }
+      }
+
       if (!("speechSynthesis" in window)) {
         addLog("VOICE", "Browser នេះមិនគាំទ្រ Speech Synthesis ទេ។");
         return;
       }
+
+      const voices = window.speechSynthesis.getVoices() || [];
+      const kmVoice = voices.find((v) => /^km(-|_|$)/i.test(v.lang));
+      if (!kmVoice) {
+        addLog("VOICE", "iPhone Safari មិនមានសំឡេង km-KH ក្នុងម៉ាស៊ីនទេ — សូមភ្ជាប់ Khmer TTS Endpoint URL (Piseth / Sreymom) ដើម្បីបានសំឡេងខ្មែរពិត។");
+        return;
+      }
+
       try {
-        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = "km-KH";
+        utter.voice = kmVoice;
+        utter.lang = kmVoice.lang;
         utter.onerror = (e) => {
-          addLog("VOICE", `TTS notice (${e.error || "unsupported"}): iOS Safari អាចមិនមានសំឡេង km-KH ក្នុងម៉ាស៊ីន។`);
+          addLog("VOICE", `TTS error: ${e.error || "playback failed"}`);
         };
         window.speechSynthesis.speak(utter);
-        addLog("VOICE", "កំពុងចាក់សំឡេងអានអត្ថបទខ្មែរ...");
+        addLog("VOICE", `កំពុងចាក់សំឡេង (${kmVoice.name})...`);
       } catch (err) {
         addLog("VOICE", err.message || String(err));
       }
@@ -459,6 +506,7 @@
     $("voiceBtn").addEventListener("click", speakKhmer);
     $("replayBtn").addEventListener("click", () => {
       if ($("videoPlayer").src) {
+        $("videoPlayer").muted = true;
         $("videoPlayer").currentTime = 0;
         $("videoPlayer").play().catch(() => {});
       }
@@ -466,7 +514,7 @@
     });
 
     $("stopVoiceBtn").addEventListener("click", () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      stopAllAudio();
       addLog("VOICE", "បានបញ្ឈប់សំឡេង។");
     });
 
